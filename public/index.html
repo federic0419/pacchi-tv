@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pacchi in TV</title>
+<meta name="description" content="Grafica da quiz televisivo con 20 pacchi rossi su uno studio blu, da proiettare su una TV e comandare dal telefono. Sul telefono il conduttore apre i pacchi e risponde alle offerte del banco; sulla TV ogni pacco si apre con un'animazione, il valore esce in grande e il tabellone blu e rosso cancella il premio. Ci sono le offerte in denaro, il cambio e la rivelazione finale del pacco del concorrente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{color-scheme:dark;--bg:#0d1a6e;--bg2:#08104d;--ink:#fff;--soft:#c3cbff;--blue:#2f63ff;--red:#e0262f;--red2:#a3141c;--hl:#ffe14d;--line:rgba(255,255,255,.16)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,select{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;color:inherit}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.yes{background:var(--hl);color:#1b1600;padding:0 20px;font-weight:700}
+.no{background:transparent;border:1.5px solid var(--ink);padding:0 20px;font-weight:700}
+.t-lo{background:var(--blue)}.t-hi{background:var(--red)}
+.box{position:relative;border-radius:10px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Archivo Black",sans-serif;padding:0;border:0;overflow:hidden}
+.box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12%;transform:translateX(-50%);background:rgba(255,255,255,.92)}
+.box::after{content:"";position:absolute;top:50%;left:0;right:0;height:14%;transform:translateY(-50%);background:rgba(255,255,255,.92)}
+.box>span{position:relative;z-index:1;background:var(--red2);border:2px solid #fff;border-radius:50%;width:1.9em;height:1.9em;display:flex;align-items:center;justify-content:center;font-size:.8em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{min-height:100vh;padding:40px 20px}
+.hw{max-width:900px;margin:0 auto}
+#home h1{font-size:clamp(36px,6vw,56px);margin-bottom:10px}
+#home p{color:var(--soft);max-width:60ch;margin:0 0 28px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.pick a{display:block;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.pick a:hover{border-color:var(--hl)}
+.pick i{font-size:44px;color:var(--hl)}
+.pick h2{font-size:26px;margin:10px 0 6px}
+.pick span{color:var(--soft)}
+.how{margin-top:28px;color:var(--soft);font-size:15px}
+.how ol{padding-left:1.2em;margin:6px 0 0}
+</style>
+<section id="home" class="view">
+<div class="hw">
+<h1>Pacchi in TV</h1>
+<p>La stessa pagina va aperta su due schermi. Sulla TV metti la grafica, dal telefono comandi la partita: ogni pacco che apri dal telefono si apre anche in TV.</p>
+<div class="pick">
+<a href="#tv"><i class="ti ti-device-tv" aria-hidden="true"></i><h2>Schermo TV</h2><span>Grafica a schermo intero con le animazioni</span></a>
+<a href="#telecomando"><i class="ti ti-device-mobile" aria-hidden="true"></i><h2>Telecomando</h2><span>Sul telefono: apri i pacchi e rispondi al banco</span></a>
+</div>
+<div class="how">Come fare
+<ol><li>Sulla TV o sul computer collegato alla TV apri questo indirizzo e scegli Schermo TV.</li><li>Sul telefono apri lo stesso indirizzo e scegli Telecomando.</li><li>Tocca i pacchi sul telefono: la TV si aggiorna da sola.</li></ol></div>
+</div>
+</section>
+
+<style>
+#tv{position:fixed;inset:0;overflow:hidden;background:var(--bg);background-image:radial-gradient(ellipse at 50% 45%,#2440c4 0%,var(--bg) 55%,var(--bg2) 100%)}
+.tvtop{position:absolute;left:0;right:0;top:0;height:11vh;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:rgba(5,10,50,.55);border-bottom:2px solid rgba(255,255,255,.12)}
+.tvtop .t{font-family:"Archivo Black",sans-serif;font-size:4.2vh}
+.minebox{display:flex;align-items:center;gap:1.6vw;font-size:2.6vh;font-weight:700;color:var(--soft)}
+.minebox .box{width:9vh;height:7vh;font-size:3.6vh;outline:.4vh solid var(--hl);outline-offset:.4vh}
+#fsBtn{position:absolute;right:1vw;bottom:1vh;background:rgba(0,0,0,.35);padding:0 14px;font-size:14px;z-index:5;opacity:.6}
+#fsBtn:hover{opacity:1}
+.tvmain{position:absolute;top:13vh;bottom:12vh;left:2.5vw;right:2.5vw;display:grid;grid-template-columns:15vw minmax(0,1fr) 15vw;gap:2.5vw}
+.tcol{display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:.8vh}
+.tv-v{display:flex;align-items:center;justify-content:flex-end;padding:0 1.2vw;border-radius:.8vh;font-weight:700;font-size:2.7vh;font-variant-numeric:tabular-nums;transition:opacity .5s,transform .5s}
+.tv-v.gone{opacity:.15;transform:scale(.94)}
+.tv-v.hit{animation:hit 1s ease}
+@keyframes hit{0%,100%{transform:scale(1)}30%{transform:scale(1.12);background:#fff;color:#000}}
+.tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:1.8vh 1.4vw}
+.tgrid .box{width:100%;height:100%;font-size:5vh;transition:transform .3s,opacity .3s}
+.tgrid .box.is-mine{opacity:.35}
+.tgrid .box.open{background:rgba(255,255,255,.06);border:.25vh dashed rgba(255,255,255,.25)}
+.tgrid .box.open::before,.tgrid .box.open::after{display:none}
+.tgrid .box.open>span{background:none;border:0;width:auto;height:auto;flex-direction:column;line-height:1.1;font-size:2.8vh}
+.tgrid .box.open>span em{font-style:normal;font-family:Archivo,sans-serif;font-weight:600;font-size:1.8vh;color:var(--soft)}
+.tgrid .box.open>span b.lo{color:#9ab6ff}.tgrid .box.open>span b.hi{color:#ff9095}
+.tvbot{position:absolute;left:0;right:0;bottom:0;height:10vh;display:flex;align-items:center;justify-content:center;gap:6vw;background:rgba(5,10,50,.55);border-top:2px solid rgba(255,255,255,.12);font-size:2.6vh;color:var(--soft)}
+.tvbot b{color:var(--ink);font-family:"Archivo Black",sans-serif;font-weight:400;font-size:3.4vh;margin-left:1vw}
+</style>
+<section id="tv" class="view" aria-label="Schermo TV">
+<div class="tvtop"><div class="t">Il gioco dei pacchi</div><div class="minebox">Pacco del concorrente <div class="box" id="tvMine"><span>11</span></div></div></div>
+<div class="tvmain">
+<div class="tcol" id="tvLo"></div>
+<div class="tgrid" id="tvGrid"></div>
+<div class="tcol" id="tvHi"></div>
+</div>
+<div class="tvbot"><span>Media in gioco<b id="tvAvg">—</b></span><span id="tvStep">In attesa del telecomando</span></div>
+<button id="fsBtn"><i class="ti ti-maximize" aria-hidden="true"></i> Schermo intero</button>
+
+<style>
+.fx{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,6,35,.78);opacity:0;pointer-events:none;transition:opacity .35s}
+.fx.on{opacity:1}
+.rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,225,77,.16) 0 6deg,transparent 6deg 18deg);opacity:0;transform:scale(.4) rotate(0);transition:opacity .4s,transform .8s}
+.fx.pop .rays{opacity:1;transform:scale(1);animation:spin 14s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.bb{position:relative;width:34vh;height:30vh;transform:scale(.2);transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.fx.in .bb{transform:scale(1)}
+.fx.shake .bb{animation:shake .7s}
+@keyframes shake{0%,100%{rotate:0deg}20%{rotate:-6deg}40%{rotate:6deg}60%{rotate:-4deg}80%{rotate:3deg}}
+.bb .box{position:absolute;left:0;right:0;bottom:0;height:78%;font-size:9vh;border-radius:0 0 1.6vh 1.6vh}
+.bb .lid{position:absolute;left:-4%;right:-4%;top:0;height:26%;background:var(--red2);border-radius:1.2vh;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s;transform-origin:20% 100%}
+.bb .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:11.5%;transform:translateX(-50%);background:#fff}
+.bb .lid::after{content:"";position:absolute;left:50%;top:-40%;width:26%;height:60%;transform:translateX(-50%);border:1.2vh solid #fff;border-radius:50% 50% 0 0;border-bottom:0}
+.fx.pop .lid{transform:translate(-30vh,-40vh) rotate(-70deg);opacity:0}
+.fx.pop .bb .box{filter:brightness(.6)}
+.rv{position:absolute;font-family:"Archivo Black",sans-serif;font-size:13vh;padding:1vh 5vh;border-radius:2vh;transform:translateY(4vh) scale(.2);opacity:0;transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .3s;white-space:nowrap;box-shadow:0 0 0 1vh rgba(255,255,255,.9)}
+.fx.pop .rv{transform:translateY(-6vh) scale(1);opacity:1}
+.fx .sub{position:absolute;bottom:14vh;font-size:4vh;font-weight:700;opacity:0;transition:opacity .4s .3s}
+.fx.pop .sub{opacity:1}
+.fx .sub.hi{color:#ff9095}.fx .sub.lo{color:#9ab6ff}
+.fx .lab{position:absolute;top:12vh;font-size:4vh;font-weight:700;color:var(--soft)}
+.stamp{position:absolute;font-family:"Archivo Black",sans-serif;font-size:20vh;padding:0 6vh;border:1.6vh solid currentColor;border-radius:3vh;transform:rotate(-12deg) scale(2.5);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.fx.in .stamp{transform:rotate(-12deg) scale(1);opacity:1}
+.stamp.no{color:#ff4d55}.stamp.ok{color:var(--hl)}
+</style>
+<div class="fx" id="fx" aria-live="polite"></div>
+
+<style>
+.ov{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(3,6,35,.82);opacity:0;pointer-events:none;transition:opacity .4s}
+.ov.on{opacity:1}
+.ov .ring{font-size:16vh;color:var(--hl);animation:ring 1.2s infinite}
+@keyframes ring{0%,50%,100%{rotate:0deg}10%,30%{rotate:-14deg}20%,40%{rotate:14deg}}
+.ov h2{font-size:7vh;margin:2vh 0}
+.ov .amt{font-family:"Archivo Black",sans-serif;font-size:16vh;color:var(--hl);line-height:1;font-variant-numeric:tabular-nums}
+.ov p{font-size:3.6vh;color:var(--soft);margin:3vh 0 0}
+.ov .pair{display:flex;gap:6vh;margin-top:4vh}
+.ov .pair .box{width:22vh;height:18vh;font-size:7vh}
+.ov .pair .box.me{outline:.6vh solid var(--hl);outline-offset:.6vh}
+.ov .res{font-family:"Archivo Black",sans-serif;font-size:13vh;padding:1vh 5vh;border-radius:2vh;margin:2vh 0}
+</style>
+<div class="ov" id="ov" aria-live="polite"></div>
+</section>
+
+<style>
+#remote{min-height:100vh}
+.rhead{background:var(--bg2);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rhead h1{font-size:24px}
+#rStatus{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px}
+#rStatus i{font-size:16px}
+.rmain{max-width:720px;margin:0 auto;padding:14px;display:grid;gap:14px}
+.rpanel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rpanel h2{font-size:24px;margin-bottom:6px}
+.rpanel p{margin:0 0 10px;color:var(--soft)}
+.ramt{font-family:"Archivo Black",sans-serif;font-size:44px;color:var(--hl);line-height:1;margin:4px 0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cell{display:grid;gap:4px}
+.rgrid .box{width:100%;height:68px;font-size:22px}
+.rgrid .box.is-mine{outline:3px solid var(--hl);outline-offset:2px}
+.rgrid .box.open{background:transparent;border:1.5px dashed var(--line)}
+.rgrid .box.open::before,.rgrid .box.open::after{display:none}
+.rgrid .box.open>span{background:none;border:0;color:var(--soft);font-size:18px}
+.rgrid .box.pk{animation:pulse 1s infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.cap{text-align:center;font-weight:700;font-size:12px;white-space:nowrap;border-radius:6px;padding:2px 0;font-variant-numeric:tabular-nums}
+.cell.was .cap{opacity:.35;text-decoration:line-through}
+.rlog .lr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+.rlog .lr:first-of-type{border-top:0}
+.rlog span:last-child{color:var(--soft)}
+.rnew{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rnew label{font-size:14px;color:var(--soft)}
+.rnew select{background:var(--bg);border:1.5px solid var(--line);padding:0 12px;font-size:16px}
+</style>
+<section id="remote" class="view">
+<div class="rhead"><h1>Telecomando</h1><div id="rStatus"><i class="ti ti-loader-2" aria-hidden="true"></i> Collegamento…</div></div>
+<div class="rmain">
+<div class="rpanel" id="rPanel" aria-live="polite" aria-atomic="true"></div>
+<div class="rgrid" id="rGrid" aria-label="Pacchi"></div>
+<div class="rpanel rlog" id="rLog"></div>
+<div class="rpanel rnew"><label for="rMine">Pacco del concorrente</label><select id="rMine"></select><button class="no" id="rNew"><i class="ti ti-refresh" aria-hidden="true"></i> Nuova partita</button></div>
+</div>
+</section>
+
+<script>
+{
+const V={1:500,2:75000,3:50,4:30000,5:200000,6:10000,7:50000,8:5,9:10,10:5000,11:200,12:100,13:20000,14:100000,15:75,16:20,17:0,18:15000,19:300000,20:1};
+const NUMS=Object.keys(V).map(Number);
+const SORTED=Object.values(V).sort((a,b)=>a-b);
+const F=[.15,.25,.35,.5,.65,.8];
+const CAMBIO_ROUND=2;
+const HI=5000;
+const eur=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
+const short=v=>v>=1000?(v/1000).toLocaleString('it-IT')+'k':String(v);
+const tier=v=>v>=HI?'hi':'lo';
+const nice=x=>x<100?Math.round(x/5)*5:x<1000?Math.round(x/10)*10:x<10000?Math.round(x/100)*100:Math.round(x/1000)*1000;
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const fresh=m=>({v:1,gid:Date.now(),seq:0,mine:m||11,opened:[],round:0,toOpen:3,phase:'open',offer:null,offers:[],deal:null});
+const PH=['open','offer','swap','final','end'];
+const valid=d=>d&&d.v===1&&Array.isArray(d.opened)&&Array.isArray(d.offers)&&NUMS.includes(d.mine)&&PH.includes(d.phase)&&d.opened.every(n=>NUMS.includes(n));
+const closedOthers=s=>NUMS.filter(n=>n!==s.mine&&!s.opened.includes(n));
+const ev=s=>{const r=NUMS.filter(n=>!s.opened.includes(n)).map(n=>V[n]);return r.reduce((a,b)=>a+b,0)/r.length};
+const offerText=o=>o.kind==='cambio'?(o.status==='accettata'?'Cambio accettato, ora il '+Number(o.to):'Cambio rifiutato'):o.kind==='cambiofinale'?'Cambio finale, ora il '+Number(o.to):eur(Number(o.amt))+(o.status==='accettata'?' accettata':' rifiutata');
+
+const snapOf=d=>({exists:!!d,data:()=>d,metadata:{fromCache:false,hasPendingWrites:false}});
+const ref={
+  set:async d=>{const r=await fetch('/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw new Error('save')},
+  onSnapshot:(next,err)=>{const es=new EventSource('/events');es.onmessage=e=>{try{next(snapOf(JSON.parse(e.data)))}catch(x){}};return()=>es.close()}
+};
+const dbReady=Promise.resolve(ref);
+
+/* ---------- routing ---------- */
+let started={};
+function route(){
+  const h=location.hash.slice(1);
+  const v=h==='tv'?'tv':h==='telecomando'?'remote':'home';
+  for(const id of ['home','tv','remote'])$(id).classList.toggle('on',id===v);
+  if(v==='tv'&&!started.tv){started.tv=1;startTV()}
+  if(v==='remote'&&!started.remote){started.remote=1;startRemote()}
+}
+addEventListener('hashchange',route);
+
+/* ---------- TV ---------- */
+let T=null,target=null,Q=[],busy=false,qs=null,tvInit=false;
+function tvBox(n,s,end){
+  const v=V[n],isMine=n===s.mine,open=s.opened.includes(n)||(end&&!isMine);
+  if(open)return `<div class="box open" data-n="${n}"><span><em>${n}</em><b class="${tier(v)}">${eur(v)}</b></span></div>`;
+  return `<div class="box${isMine?' is-mine':''}" data-n="${n}"><span>${n}</span></div>`;
+}
+function renderTV(){
+  const s=T,end=s.phase==='end';
+  const gone=new Set(s.opened.map(n=>V[n]));
+  if(end)NUMS.forEach(n=>{if(n!==s.mine)gone.add(V[n])});
+  const row=v=>`<div class="tv-v t-${tier(v)}${gone.has(v)?' gone':''}" data-v="${v}">${eur(v)}</div>`;
+  $('tvLo').innerHTML=SORTED.slice(0,10).map(row).join('');
+  $('tvHi').innerHTML=SORTED.slice(10).map(row).join('');
+  $('tvGrid').innerHTML=NUMS.map(n=>tvBox(n,s,end)).join('');
+  $('tvMine').innerHTML=`<span>${s.mine}</span>`;
+  $('tvAvg').textContent=eur(ev(s));
+  $('tvStep').textContent=s.idle?'In attesa del telecomando':s.phase==='open'?`Giro ${s.round+1}: da aprire ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}`:s.phase==='end'?'Partita finita':'Il banco è al telefono';
+  renderOverlay();
+}
+function renderOverlay(){
+  const s=T,o=$('ov');
+  if(busy){o.classList.remove('on');return}
+  let h='';
+  if(s.phase==='offer'&&s.offer?.kind==='soldi'){
+    h=`<i class="ti ti-phone-call ring" aria-hidden="true"></i><h2>Il banco offre</h2><div class="amt" data-count="${Number(s.offer.amt)}">0 €</div><p>Accetti o rifiuti?</p>`;
+  }else if(s.phase==='offer'){
+    h=`<i class="ti ti-arrows-exchange ring" aria-hidden="true"></i><h2>Il banco propone il cambio</h2><p>Il concorrente può scambiare il pacco ${s.mine} con un altro pacco chiuso.</p>`;
+  }else if(s.phase==='swap'){
+    h=`<i class="ti ti-arrows-exchange ring" aria-hidden="true"></i><h2>Cambio accettato</h2><p>Il concorrente sceglie il nuovo pacco…</p>`;
+  }else if(s.phase==='final'&&s.offer){
+    const other=closedOthers(s)[0];
+    h=`<h2>Ultima offerta</h2><div class="amt" data-count="${Number(s.offer.amt)}">0 €</div><div class="pair"><div class="box me"><span>${s.mine}</span></div><div class="box"><span>${other}</span></div></div><p>Accetta, tiene il ${s.mine} o cambia con il ${other}?</p>`;
+  }else if(s.phase==='end'){
+    const mv=V[s.mine];
+    if(s.deal!=null){
+      const d=Number(s.deal);
+      h=`<h2>Il concorrente ha venduto per</h2><div class="amt">${eur(d)}</div><p>Nel pacco ${s.mine} c'erano</p><div class="res t-${tier(mv)}">${eur(mv)}</div><p>${d>mv?'Affare fatto: il banco ci ha rimesso!':d<mv?'Peccato: il pacco valeva di più.':'Pari e patta.'}</p>`;
+    }else{
+      h=`<h2>Il concorrente vince</h2><div class="res t-${tier(mv)}">${eur(mv)}</div><p>Era nel pacco ${s.mine}.</p>`;
+    }
+  }
+  const key=s.phase+'|'+(s.offer?JSON.stringify(s.offer):'')+'|'+s.mine+'|'+s.deal+'|'+s.gid;
+  if(o.dataset.key!==key){
+    o.dataset.key=key;o.innerHTML=h;
+    const c=o.querySelector('[data-count]');if(c)countUp(c,Number(c.dataset.count));
+  }
+  o.classList.toggle('on',!!h);
+}
+function countUp(el,to){
+  if(RM){el.textContent=eur(to);return}
+  const t0=performance.now(),D=1400;
+  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;el.textContent=eur(k<1?nice(to*e):to);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+async function playOpen(n){
+  const v=V[n],fx=$('fx');
+  $('tvStep').textContent='Si apre il pacco '+n;
+  fx.className='fx';
+  fx.innerHTML=`<div class="rays"></div><div class="lab">Pacco numero ${n}</div><div class="bb"><div class="lid"></div><div class="box"><span>${n}</span></div></div><div class="rv t-${tier(v)}">${eur(v)}</div><div class="sub ${tier(v)}">${v>=50000?'Esce un premio alto!':v>=HI?'Via un valore rosso':'Un valore blu in meno'}</div>`;
+  await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');
+  await wait(RM?300:700);fx.classList.add('shake');
+  await wait(RM?100:750);fx.classList.add('pop');
+  await wait(RM?1200:2300);
+  T.opened.push(n);T.toOpen=Math.max(0,(T.toOpen||0)-1);
+  const r=document.querySelector(`.tv-v[data-v="${v}"]`);
+  fx.classList.remove('on');
+  renderTV();
+  const r2=document.querySelector(`.tv-v[data-v="${v}"]`);
+  if(r2){r2.classList.remove('gone');r2.classList.add('hit');await wait(RM?100:900);r2.classList.remove('hit');r2.classList.add('gone')}
+  await wait(250);
+}
+async function playStamp(o){
+  const fx=$('fx'),ok=o.status==='accettata';
+  if(o.kind==='cambiofinale'){fx.innerHTML=`<div class="stamp ok">CAMBIO</div>`}
+  else fx.innerHTML=`<div class="stamp ${ok?'ok':'no'}">${ok?(o.kind==='cambio'?'CAMBIO':'ACCETTA'):'NO'}</div>`;
+  fx.className='fx';await wait(30);fx.classList.add('on');await wait(40);fx.classList.add('in');
+  await wait(RM?900:1500);fx.classList.remove('on');await wait(400);
+}
+async function playReveal(s){
+  const n=s.mine,v=V[n],fx=$('fx');
+  fx.className='fx';
+  fx.innerHTML=`<div class="rays"></div><div class="lab">Il pacco del concorrente</div><div class="bb"><div class="lid"></div><div class="box"><span>${n}</span></div></div><div class="rv t-${tier(v)}">${eur(v)}</div>`;
+  await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');
+  await wait(RM?300:1200);fx.classList.add('shake');
+  await wait(RM?100:900);fx.classList.add('pop');
+  await wait(RM?1500:3000);fx.classList.remove('on');await wait(400);
+}
+async function run(){
+  if(busy)return;busy=true;renderOverlay();
+  while(Q.length){
+    const e=Q.shift();
+    try{
+      if(e.k==='open')await playOpen(e.n);
+      else if(e.k==='stamp'){await playStamp(e.o);T.offers.push(e.o)}
+      else if(e.k==='reveal'){T.mine=e.s.mine;renderTV();await playReveal(e.s)}
+    }catch(err){}
+  }
+  busy=false;T=clone(target);renderTV();
+}
+function onTVData(d){
+  if(!valid(d)){d={...fresh(11),gid:0,idle:true}}
+  target=d;
+  if(!tvInit){
+    tvInit=true;Q=[];T=clone(d);qs={opened:new Set(d.opened),offers:d.offers.length,end:d.phase==='end'};
+    if(!busy)renderTV();return;
+  }
+  if(T.gid!==d.gid||d.opened.length<qs.opened.size){
+    Q=[];T={...clone(d),opened:[],offers:[],phase:'open',offer:null,deal:null,idle:false};qs={opened:new Set(),offers:0,end:false};
+    if(!busy)renderTV();
+  }
+  d.offers.slice(qs.offers).forEach(o=>Q.push({k:'stamp',o}));qs.offers=d.offers.length;
+  d.opened.forEach(n=>{if(!qs.opened.has(n)){qs.opened.add(n);Q.push({k:'open',n})}});
+  if(d.phase==='end'&&!qs.end){qs.end=true;Q.push({k:'reveal',s:d})}
+  if(d.phase!=='end')qs.end=false;
+  if(Q.length)run();else if(!busy){T=clone(d);renderTV()}
+}
+async function startTV(){
+  T={...fresh(11),gid:0,idle:true};renderTV();
+  $('fsBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fsBtn').textContent='Usa lo schermo intero del browser (F11)'}};
+  await dbReady;
+  if(!ref){$('tvStep').textContent='Entra con il tuo account Claude per collegare il telecomando';return}
+  const tm=setTimeout(()=>{$('tvStep').textContent='Collegamento lento, riprovo…'},10000);
+  ref.onSnapshot(snap=>{
+    if(snap.metadata.fromCache&&!snap.exists)return;
+    if(!snap.metadata.fromCache)clearTimeout(tm);
+    onTVData(snap.exists?snap.data():null);
+  },()=>{clearTimeout(tm);$('tvStep').textContent='Collegamento perso: ricarica la pagina'});
+}
+
+/* ---------- telecomando ---------- */
+let S=fresh(11),loaded=false,writing=false,dirty=false,offline=false;
+function status(t,ic){$('rStatus').innerHTML=`<i class="ti ti-${ic}" aria-hidden="true"></i> `;$('rStatus').append(t)}
+async function save(){
+  if(!ref)return;
+  if(writing){dirty=true;return}
+  writing=true;status('Invio alla TV…','loader-2');
+  try{do{dirty=false;await ref.set(clone(S))}while(dirty);status('TV aggiornata','device-tv')}
+  catch(e){status('Non riesco a inviare alla TV','alert-triangle')}
+  writing=false;
+}
+function commit(){S.seq++;renderRemote();save()}
+function makeOffer(final){
+  if(!final&&S.round===CAMBIO_ROUND)S.offer={kind:'cambio'};
+  else S.offer={kind:'soldi',amt:nice(ev(S)*F[Math.min(S.round,F.length-1)])};
+  S.phase=final?'final':'offer';
+}
+function nextRound(){S.round++;S.toOpen=Math.min(3,closedOthers(S).length-1);S.phase='open';S.offer=null}
+function tap(n){
+  if(!loaded)return;
+  if(S.phase==='swap'){
+    if(n===S.mine||S.opened.includes(n))return;
+    S.offers.push({kind:'cambio',status:'accettata',to:n});S.mine=n;nextRound();commit();return;
+  }
+  if(S.phase!=='open'||n===S.mine||S.opened.includes(n))return;
+  S.opened.push(n);S.toOpen--;
+  const left=closedOthers(S).length;
+  if(left===1){S.round=F.length-1;makeOffer(true)}else if(S.toOpen===0)makeOffer(false);
+  commit();
+}
+function act(a){
+  const o=S.offer;
+  if(a==='acc'){
+    if(o.kind==='cambio'){S.phase='swap';commit();return}
+    S.offers.push({kind:'soldi',amt:o.amt,status:'accettata'});S.deal=o.amt;S.phase='end';commit();return;
+  }
+  if(a==='rif'){S.offers.push(o.kind==='cambio'?{kind:'cambio',status:'rifiutata'}:{kind:'soldi',amt:o.amt,status:'rifiutata'});nextRound();commit();return}
+  if(a==='keep'||a==='swap'){
+    S.offers.push({kind:'soldi',amt:o.amt,status:'rifiutata'});
+    if(a==='swap'){const other=closedOthers(S)[0];S.offers.push({kind:'cambiofinale',to:other});S.mine=other}
+    S.phase='end';commit();
+  }
+}
+function renderRemote(){
+  const s=S,end=s.phase==='end',mv=V[s.mine];
+  $('rGrid').innerHTML=NUMS.map(n=>{
+    const v=V[n],isMine=n===s.mine,open=s.opened.includes(n);
+    const pk=s.phase==='swap'&&!isMine&&!open;
+    return `<div class="cell${open?' was':''}"><button class="box${isMine?' is-mine':''}${open?' open':''}${pk?' pk':''}" data-n="${n}" aria-label="Pacco ${n}, ${eur(v)}${isMine?', del concorrente':open?', aperto':''}"><span>${n}</span></button><div class="cap t-${tier(v)}">${eur(v)}</div></div>`;
+  }).join('');
+  const P=$('rPanel');let h;
+  if(s.phase==='open')h=`<h2>Apri ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}</h2><p>Giro ${s.round+1}. Il concorrente ha il ${s.mine} (${eur(mv)}). Media in gioco ${eur(ev(s))}.</p>`;
+  else if(s.phase==='offer'&&s.offer.kind==='soldi')h=`<h2>Il banco offre</h2><div class="ramt">${eur(s.offer.amt)}</div><div class="acts"><button class="yes" data-a="acc">Accetta</button><button class="no" data-a="rif">Rifiuta</button></div>`;
+  else if(s.phase==='offer')h=`<h2>Il banco propone il cambio</h2><p>Il concorrente scambia il ${s.mine} con un altro pacco chiuso?</p><div class="acts"><button class="yes" data-a="acc">Accetta il cambio</button><button class="no" data-a="rif">Tiene il ${s.mine}</button></div>`;
+  else if(s.phase==='swap')h=`<h2>Scegli il nuovo pacco</h2><p>Tocca il pacco che il concorrente prende al posto del ${s.mine}.</p>`;
+  else if(s.phase==='final'){const other=closedOthers(s)[0];h=`<h2>Ultima offerta</h2><div class="ramt">${eur(s.offer.amt)}</div><p>Restano il ${s.mine} (${eur(mv)}) e il ${other} (${eur(V[other])}).</p><div class="acts"><button class="yes" data-a="acc">Accetta</button><button class="no" data-a="keep">Tiene il ${s.mine}</button><button class="no" data-a="swap">Cambia con il ${other}</button></div>`}
+  else h=`<h2>${s.deal!=null?'Venduto per '+eur(s.deal):'Vince '+eur(mv)}</h2><p>Nel pacco ${s.mine} c'erano ${eur(mv)}. La TV mostra la rivelazione.</p><div class="acts"><button class="yes" data-a="new">Nuova partita</button></div>`;
+  P.innerHTML=h;
+  $('rLog').innerHTML=s.offers.length?'<h2 style="font-size:18px;margin-bottom:6px">Offerte del banco</h2>'+s.offers.map((o,i)=>`<div class="lr"><span>${i+1}ª</span><span>${offerText(o)}</span></div>`).join(''):'<p style="margin:0">Le offerte del banco compariranno qui.</p>';
+  $('rMine').value=String(s.mine);
+}
+function newGame(){S=fresh(Number($('rMine').value)||11);S.seq=1;renderRemote();save()}
+async function startRemote(){
+  $('rMine').innerHTML=NUMS.map(n=>`<option value="${n}">${n}</option>`).join('');
+  renderRemote();
+  $('rGrid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)tap(+b.dataset.n)});
+  $('rPanel').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='new')newGame();else if(a)act(a)});
+  $('rNew').onclick=newGame;
+  await dbReady;
+  if(!ref){loaded=true;status('Non collegato alla TV: entra con il tuo account Claude','plug-off');return}
+  const tm=setTimeout(()=>{if(!loaded)status('Collegamento lento…','loader-2')},10000);
+  ref.onSnapshot(snap=>{
+    const d=snap.exists?snap.data():null;
+    if(!loaded){
+      if(snap.metadata.fromCache){if(valid(d)){S=clone(d);renderRemote()}return}
+      loaded=true;clearTimeout(tm);
+      S=valid(d)?clone(d):fresh(11);
+      status(valid(d)?'Collegato: partita in corso':'Collegato: tocca un pacco per iniziare','device-tv');
+      renderRemote();return;
+    }
+    if(snap.metadata.hasPendingWrites||writing)return;
+    if(valid(d)&&(d.gid!==S.gid||d.seq>S.seq)){S=clone(d);renderRemote()}
+  },()=>{clearTimeout(tm);loaded=true;status('Collegamento perso: ricarica la pagina','alert-triangle')});
+}
+
+route();
+}
+</script>
+</body>
+</html>
