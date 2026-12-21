@@ -9,8 +9,13 @@ Grafica TV a pacchi comandata dal telefono.
   Un posto si libera anche da solo dopo 20 minuti senza collegamento
   (variabile `IDLE_MINUTES`).
 
-Suoni: dal telecomando, sezione "Suoni della TV", si carica un file audio per ogni momento
-(massimo 8 MB l'uno). I file restano sul telefono e vengono rimandati alla TV a ogni collegamento.
+Suoni: già pronti in `public/sounds` (allegri per i valori blu, tristi per i rossi,
+più telefono del banco, rifiuto, accettazione, cambio, finale e musica di sottofondo).
+Si rigenerano con `python3 tools/sounds.py` (serve la cartella FluidR3_GM di
+https://github.com/gleitz/midi-js-soundfonts, indicata con `SF_DIR`).
+
+Crediti: campioni FluidR3 GM di Frank Wen, licenza Creative Commons Attribution 3.0
+(https://creativecommons.org/licenses/by/3.0/).
 
 La pagina `public/index.html` (e lo sfondo `public/bg.jpg`) si genera con `python3 tools/build.py`
 da `tools/page.tpl.html`.

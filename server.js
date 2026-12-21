@@ -10,16 +10,16 @@ const page = fs.readFileSync(path.join(__dirname, 'public', 'index.html'));
 const bgPath = path.join(__dirname, 'public', 'bg.jpg');
 const bg = fs.existsSync(bgPath) ? fs.readFileSync(bgPath) : null;
 
-// Suoni caricati dal telecomando (restano in memoria finché il servizio è acceso).
+// Suoni già pronti in public/sounds, serviti alla TV.
 const SKEYS = ['roll', 'lo', 'hi', 'top', 'ring', 'no', 'yes', 'swap', 'final', 'bg'];
-const MAX_FILE = 8 * 1024 * 1024, MAX_TOTAL = 80 * 1024 * 1024;
-const sounds = {}; // key -> { buf, type, name, ver }
-const settings = { music: false };
-let sver = 0;
+const soundFiles = {};
+for (const k of SKEYS) {
+  const f = path.join(__dirname, 'public', 'sounds', k + '.mp3');
+  if (fs.existsSync(f)) soundFiles[k] = fs.readFileSync(f);
+}
+const settings = { music: true };
 function soundsMsg() {
-  const files = {};
-  for (const k in sounds) files[k] = { ver: sounds[k].ver, name: sounds[k].name };
-  return 'event: sounds\ndata: ' + JSON.stringify({ files, music: settings.music }) + '\n\n';
+  return 'event: sounds\ndata: ' + JSON.stringify({ music: settings.music }) + '\n\n';
 }
 function broadcastSounds() {
   const m = soundsMsg();
@@ -120,36 +120,10 @@ const server = http.createServer((req, res) => {
     return res.end(bg);
   }
 
-  // Il telecomando carica un file audio per un momento del gioco.
-  if (req.method === 'POST' && p === '/sound') {
-    const key = url.searchParams.get('key');
-    if (!holds('remote', req.headers['x-token'])) return send(res, 403);
-    if (!SKEYS.includes(key)) return send(res, 400);
-    const chunks = []; let size = 0, big = false;
-    req.on('data', c => { size += c.length; if (size > MAX_FILE) big = true; else chunks.push(c); });
-    req.on('end', () => {
-      if (big) return send(res, 413);
-      let total = size;
-      for (const k in sounds) if (k !== key) total += sounds[k].buf.length;
-      if (total > MAX_TOTAL) return send(res, 413);
-      sounds[key] = { buf: Buffer.concat(chunks), type: String(req.headers['content-type'] || 'application/octet-stream').slice(0, 80), name: String(url.searchParams.get('name') || 'audio').slice(0, 120), ver: ++sver };
-      broadcastSounds();
-      send(res, 204);
-    });
-    return;
-  }
-  if (req.method === 'POST' && p === '/sound/remove') {
-    if (!holds('remote', req.headers['x-token'])) return send(res, 403);
-    delete sounds[url.searchParams.get('key')];
-    broadcastSounds();
-    return send(res, 204);
-  }
-  if (req.method === 'GET' && p === '/sound') {
-    const role = url.searchParams.get('role'), s = sounds[url.searchParams.get('key')];
-    if (!ROLES.includes(role) || !holds(role, url.searchParams.get('token'))) return send(res, 403);
-    if (!s) return send(res, 404);
-    res.writeHead(200, { 'content-type': s.type, 'cache-control': 'no-store' });
-    return res.end(s.buf);
+  const sm = p.match(/^\/sounds\/([a-z]+)\.mp3$/);
+  if (req.method === 'GET' && sm && soundFiles[sm[1]]) {
+    res.writeHead(200, { 'content-type': 'audio/mpeg', 'cache-control': 'public, max-age=86400' });
+    return res.end(soundFiles[sm[1]]);
   }
 
   // Comandi dal telecomando: prova un suono sulla TV, musica di sottofondo sì/no.

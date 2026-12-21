@@ -51,6 +51,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 </div>
 <div class="how">Come fare
 <ol><li>Sulla TV o sul computer collegato alla TV apri questo indirizzo e scegli Schermo TV.</li><li>Sul telefono apri lo stesso indirizzo e scegli Telecomando.</li><li>Si collegano una sola TV e un solo telefono: chi apre il link dopo di te resta bloccato.</li></ol></div>
+<p style="margin-top:28px;font-size:13px">Suoni composti con i campioni FluidR3 GM di Frank Wen, licenza <a href="https://creativecommons.org/licenses/by/3.0/" style="color:var(--soft)">CC BY 3.0</a>.</p>
 </div>
 </section>
 
@@ -255,7 +256,7 @@ input.cap.bad{border-color:#ff6a70;background:#5a1016}
 .rnew select{background:var(--bg);border:1.5px solid var(--line);padding:0 12px;font-size:16px}
 .rsnd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;font-size:18px}
 .rsnd>p{margin:8px 0}
-.srow{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .srow b{font-size:15px}
 .srow small{display:block;color:var(--soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srow .acts button,.srow .acts label{min-height:42px;padding:0 14px;font-size:14px;border-radius:10px}
@@ -278,10 +279,10 @@ input.cap.bad{border-color:#ff6a70;background:#5a1016}
 <div class="rgrid" id="rGrid" aria-label="Pacchi"></div>
 <div class="rpanel rlog" id="rLog"></div>
 <details class="rpanel rsnd" id="rSnd"><summary>Suoni della TV</summary>
-<p>Per ogni momento puoi scegliere un file audio dal telefono (mp3, m4a, wav, fino a 8 MB). I file restano salvati su questo telefono e vengono mandati alla TV ogni volta che si collega. Dove non c'è un file, la TV usa il suono di riserva.</p>
+<p>I suoni sono già pronti sulla TV: allegri quando esce un valore blu, tristi quando esce un valore rosso. Qui puoi provarli e accendere la musica di sottofondo.</p>
 <label class="tog"><input type="checkbox" id="rMusic"> Musica di sottofondo durante la partita</label>
 <div id="rSndList"></div>
-<p class="note">Sulla TV va premuto “Attiva i suoni” una volta. Poi “Prova sulla TV” fa sentire il suono sulla TV.</p>
+<p class="note">Sulla TV va premuto “Attiva i suoni” una volta, poi “Prova sulla TV” fa sentire il suono sulla TV.</p>
 </details>
 <div class="rpanel rnew"><label for="rMine">Pacco del concorrente</label><select id="rMine"></select><button class="no" id="rNew"><i class="ti ti-refresh" aria-hidden="true"></i> Nuova partita</button><button class="no" id="rKick"><i class="ti ti-plug-x" aria-hidden="true"></i> Scollega la TV</button></div>
 </div>
@@ -361,7 +362,7 @@ const sfx=(()=>{
     const g=ac.createGain();g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);n.connect(f);f.connect(g);g.connect(dry);n.start(t0);n.stop(t0+d+.05)}
   function stopOne(fade){if(!one)return;const o=one;one=null;try{const t=now();o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+fade);o.src.stop(t+fade+.05)}catch(e){}}
   function playBuf(k,maxSec){stopOne(.25);const src=ac.createBufferSource(),g=ac.createGain();src.buffer=buf[k];src.connect(g);g.connect(master);src.start();const o={src,g,k};one=o;src.onended=()=>{if(one===o)one=null};if(maxSec)setTimeout(()=>{if(one===o)stopOne(.6)},maxSec*1000)}
-  function bgLevel(){return ducked?.07:.32}
+  function bgLevel(){return ducked?.12:.5}
   function syncBg(){
     if(!ac)return;const should=on&&wantBg&&!!buf.bg;
     if(should&&!bgSrc){bgSrc=ac.createBufferSource();bgSrc.buffer=buf.bg;bgSrc.loop=true;bgGain=ac.createGain();bgGain.gain.value=0;bgSrc.connect(bgGain);bgGain.connect(master);bgSrc.start();bgGain.gain.linearRampToValueAtTime(bgLevel(),now()+1.2)}
@@ -569,14 +570,9 @@ function onTVData(d){
   if(Q.length)run();else if(!busy){T=clone(d);renderTV()}
 }
 let unsubTV=null,armKickTV=false;
-const tvSnd={};
-function onTVSounds(d){
-  const files=(d&&d.files)||{};
-  for(const k in files){const ver=files[k].ver;if(tvSnd[k]===ver)continue;tvSnd[k]=ver;
-    fetch('/sound?key='+encodeURIComponent(k)+'&role=tv&token='+encodeURIComponent(TK.tv)).then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(ab&&tvSnd[k]===ver)sfx.load(k,ab)}).catch(()=>{delete tvSnd[k]})}
-  for(const k in tvSnd)if(!files[k]){delete tvSnd[k];sfx.drop(k)}
-  sfx.music(!!(d&&d.music));
-}
+const SND_KEYS=['roll','lo','hi','top','ring','no','yes','swap','final','bg'];
+function loadPresetSounds(){SND_KEYS.forEach(k=>fetch('sounds/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(ab)sfx.load(k,ab)}).catch(()=>{}))}
+function onTVSounds(d){sfx.music(!!(d&&d.music))}
 function onTVCmd(c){if(c&&c.type==='test'){if(!sfx.on){const b=$('sndBtn');b.classList.remove('off');void b.offsetWidth;b.classList.add('off')}else sfx.test(String(c.key))}}
 async function connectTV(){
   $('tvLock').hidden=true;
@@ -589,6 +585,7 @@ async function connectTV(){
 function startTV(){
   fit();addEventListener('resize',fit);
   T={...fresh(11),gid:0,idle:true};renderTV();
+  loadPresetSounds();
   $('sndBtn').onclick=()=>{const b=$('sndBtn');
     if(sfx.on){sfx.off();b.classList.add('off');b.innerHTML='<i class="ti ti-volume" aria-hidden="true"></i> Attiva i suoni'}
     else if(sfx.init()){b.classList.remove('off');b.innerHTML='<i class="ti ti-volume" aria-hidden="true"></i> Suoni attivi';sfx.yes()}};
@@ -713,49 +710,12 @@ function renderRemote(){
   $('rMine').value=String(s.mine);
 }
 function newGame(){S=fresh(Number($('rMine').value)||11,S.vals);S.seq=1;renderRemote();save()}
-const SLOTS=[['roll','Suspense mentre si apre un pacco'],['lo','Esce un valore blu'],['hi','Esce un valore rosso'],['top','Esce uno dei 3 premi più alti'],['ring','Telefonata del banco'],['no','Offerta rifiutata'],['yes','Offerta accettata'],['swap','Cambio del pacco'],['final','Apertura del pacco del concorrente'],['bg','Musica di sottofondo (va in loop)']];
-const idb=(()=>{let dbp=null;
-  const open=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('pacchi-suoni',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
-  const tx=async(mode,fn)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)})};
-  return{get:k=>tx('readonly',st=>st.get(k)),put:(k,v)=>tx('readwrite',st=>st.put(v,k)),del:k=>tx('readwrite',st=>st.delete(k)),keys:()=>tx('readonly',st=>st.getAllKeys())};
-})();
-let srvS={files:{},music:false},srvReady=false;const localS={},upl={},failed={};
-function sndName(k){const el=$('sn-'+k);if(!el)return;const f=srvS.files[k],l=localS[k];
-  el.textContent=upl[k]?'Invio alla TV…':failed[k]&&l&&failed[k]===l.name?l.name+': invio non riuscito':f?f.name:l?l.name+' (non ancora sulla TV)':'Suono di riserva'}
-async function upload(k){
-  const it=localS[k];if(!it||upl[k]||!TK.remote)return;
-  upl[k]=1;delete failed[k];sndName(k);
-  try{const r=await fetch('/sound?key='+k+'&name='+encodeURIComponent(it.name),{method:'POST',headers:{'x-token':TK.remote,'content-type':it.type||'application/octet-stream'},body:it.blob});
-    if(!r.ok)failed[k]=it.name}
-  catch(e){failed[k]=it.name}
-  upl[k]=0;sndName(k);
-}
-function onRemoteSounds(d){
-  srvS={files:(d&&d.files)||{},music:!!(d&&d.music)};srvReady=true;$('rMusic').checked=srvS.music;
-  for(const k in localS){const f=srvS.files[k];if((!f||f.name!==localS[k].name)&&failed[k]!==localS[k].name)upload(k)}
-  SLOTS.forEach(([k])=>sndName(k));
-}
+const SLOTS=[['roll','Suspense mentre si apre un pacco'],['lo','Esce un valore blu (allegro)'],['hi','Esce un valore rosso (triste)'],['top','Esce uno dei 3 premi più alti'],['ring','Telefonata del banco'],['no','Offerta rifiutata'],['yes','Offerta accettata'],['swap','Cambio del pacco'],['final','Apertura del pacco del concorrente'],['bg','Musica di sottofondo']];
+function onRemoteSounds(d){$('rMusic').checked=!!(d&&d.music)}
 function buildSnd(){
-  $('rSndList').innerHTML=SLOTS.map(([k,l])=>`<div class="srow"><div><b>${l}</b><small id="sn-${k}">Suono di riserva</small></div><div class="acts"><label class="pick">Scegli file<input type="file" accept="audio/*" data-k="${k}" hidden></label><button class="no" data-t="${k}">Prova sulla TV</button><button class="no" data-x="${k}">Togli</button></div></div>`).join('');
-  $('rSndList').addEventListener('change',async e=>{
-    const i=e.target,k=i.dataset&&i.dataset.k,f=i.files&&i.files[0];if(!k||!f)return;i.value='';
-    if(f.size>8*1024*1024){$('sn-'+k).textContent='File troppo grande: massimo 8 MB';return}
-    localS[k]={name:f.name.slice(0,120),type:f.type,blob:f};
-    try{await idb.put(k,localS[k])}catch(x){}
-    upload(k);
-  });
-  $('rSndList').addEventListener('click',async e=>{
-    const t=e.target.closest('button');if(!t||!TK.remote)return;
-    if(t.dataset.t){jpost('/cmd',{type:'test',key:t.dataset.t},{'x-token':TK.remote}).catch(()=>{})}
-    else if(t.dataset.x){const k=t.dataset.x;delete localS[k];delete failed[k];try{await idb.del(k)}catch(x){}
-      fetch('/sound/remove?key='+k,{method:'POST',headers:{'x-token':TK.remote}}).catch(()=>{});sndName(k)}
-  });
+  $('rSndList').innerHTML=SLOTS.map(([k,l])=>`<div class="srow"><b>${l}</b><div class="acts"><button class="no" data-t="${k}"><i class="ti ti-player-play" aria-hidden="true"></i> Prova sulla TV</button></div></div>`).join('');
+  $('rSndList').addEventListener('click',e=>{const t=e.target.closest('button[data-t]');if(t&&TK.remote)jpost('/cmd',{type:'test',key:t.dataset.t},{'x-token':TK.remote}).catch(()=>{})});
   $('rMusic').onchange=()=>{if(TK.remote)jpost('/cmd',{type:'music',on:$('rMusic').checked},{'x-token':TK.remote}).catch(()=>{})};
-}
-async function loadLocalSnd(){
-  try{const ks=await idb.keys();for(const k of ks){const v=await idb.get(k);if(v&&v.blob)localS[k]=v}}catch(e){}
-  SLOTS.forEach(([k])=>sndName(k));
-  if(srvReady)for(const k in localS){const f=srvS.files[k];if(!f||f.name!==localS[k].name)upload(k)}
 }
 let armKickR=false;
 async function connectRemote(){
@@ -786,7 +746,7 @@ function startRemote(){
     setTimeout(()=>{b.innerHTML='<i class="ti ti-plug-x" aria-hidden="true"></i> Scollega la TV'},3000)};
   $('rRetry').onclick=connectRemote;
   buildSnd();
-  connectRemote().then(loadLocalSnd);
+  connectRemote();
 }
 
 route();
