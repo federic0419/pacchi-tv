@@ -1,51 +1,115 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
+// Dopo quanti minuti senza collegamento un posto (TV o telecomando) si libera da solo.
+const IDLE = Number(process.env.IDLE_MINUTES || 20) * 60000;
 const page = fs.readFileSync(path.join(__dirname, 'public', 'index.html'));
-let state = null;
-const clients = new Set();
 
+const ROLES = ['tv', 'remote'];
+let state = null;
+const slots = { tv: null, remote: null }; // { token, lastSeen }
+const clients = new Set(); // { res, role, token }
+
+const now = () => Date.now();
+const holds = (role, token) => !!(slots[role] && token && slots[role].token === token);
+const connected = role => { let c = 0; for (const x of clients) if (x.role === role) c++; return c; };
+
+function send(res, code, obj) {
+  res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+  res.end(obj === undefined ? '' : JSON.stringify(obj));
+}
+function readBody(req, cb) {
+  let b = '';
+  req.on('data', c => { b += c; if (b.length > 60000) req.destroy(); });
+  req.on('end', () => { try { cb(JSON.parse(b || '{}')); } catch (e) { cb(null); } });
+}
+function kick(role) {
+  for (const x of [...clients]) {
+    if (x.role !== role) continue;
+    try { x.res.write('event: kicked\ndata: 1\n\n'); x.res.end(); } catch (e) {}
+    clients.delete(x);
+  }
+}
 function broadcast() {
   const msg = 'data: ' + JSON.stringify(state) + '\n\n';
-  for (const res of clients) res.write(msg);
+  for (const x of clients) { try { x.res.write(msg); } catch (e) {} }
+}
+function validState(d) {
+  return d && d.v === 1 && Array.isArray(d.opened) && Array.isArray(d.offers) && d.opened.length <= 20 && d.offers.length <= 40;
 }
 
 const server = http.createServer((req, res) => {
-  const url = req.url.split('?')[0];
-  if (req.method === 'GET' && (url === '/' || url === '/index.html')) {
+  const url = new URL(req.url, 'http://localhost');
+  const p = url.pathname;
+
+  if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
     return res.end(page);
   }
-  if (req.method === 'GET' && url === '/events') {
-    res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' });
+
+  // Un dispositivo chiede il posto di TV o di telecomando.
+  if (req.method === 'POST' && p === '/claim') {
+    return readBody(req, b => {
+      if (!b || !ROLES.includes(b.role)) return send(res, 400);
+      const role = b.role, s = slots[role];
+      if (holds(role, b.token)) { s.lastSeen = now(); return send(res, 200, { token: b.token }); }
+      if (s && (connected(role) > 0 || now() - s.lastSeen < IDLE)) return send(res, 409, { busy: true });
+      const token = crypto.randomBytes(18).toString('hex');
+      kick(role);
+      slots[role] = { token, lastSeen: now() };
+      send(res, 200, { token });
+    });
+  }
+
+  // La TV può liberare il telecomando e viceversa (per cambiare dispositivo).
+  if (req.method === 'POST' && p === '/release') {
+    return readBody(req, b => {
+      if (!b || !ROLES.includes(b.role)) return send(res, 400);
+      if (!holds('tv', b.token) && !holds('remote', b.token)) return send(res, 403);
+      slots[b.role] = null;
+      kick(b.role);
+      send(res, 204);
+    });
+  }
+
+  if (req.method === 'GET' && p === '/events') {
+    const role = url.searchParams.get('role'), token = url.searchParams.get('token');
+    if (!ROLES.includes(role) || !holds(role, token)) return send(res, 403);
+    res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive', 'x-accel-buffering': 'no' });
     res.write('retry: 2000\n\n');
     res.write('data: ' + JSON.stringify(state) + '\n\n');
-    clients.add(res);
-    const ping = setInterval(() => res.write(': ping\n\n'), 25000);
-    req.on('close', () => { clearInterval(ping); clients.delete(res); });
-    return;
-  }
-  if (req.method === 'GET' && url === '/state') {
-    res.writeHead(200, { 'content-type': 'application/json' });
-    return res.end(JSON.stringify(state));
-  }
-  if (req.method === 'POST' && url === '/state') {
-    let body = '';
-    req.on('data', c => { body += c; if (body.length > 50000) req.destroy(); });
-    req.on('end', () => {
-      try {
-        const d = JSON.parse(body);
-        if (!d || d.v !== 1 || !Array.isArray(d.opened) || !Array.isArray(d.offers)) throw 0;
-        state = d;
-        broadcast();
-        res.writeHead(204); res.end();
-      } catch (e) { res.writeHead(400); res.end(); }
+    const c = { res, role, token };
+    clients.add(c);
+    slots[role].lastSeen = now();
+    const ping = setInterval(() => {
+      try { res.write(': ping\n\n'); } catch (e) {}
+      if (holds(role, token)) slots[role].lastSeen = now();
+    }, 25000);
+    req.on('close', () => {
+      clearInterval(ping);
+      clients.delete(c);
+      if (holds(role, token)) slots[role].lastSeen = now();
     });
     return;
   }
-  res.writeHead(404); res.end();
+
+  // Solo il telecomando collegato può cambiare la partita.
+  if (req.method === 'POST' && p === '/state') {
+    const token = req.headers['x-token'];
+    if (!holds('remote', token)) return send(res, 403);
+    return readBody(req, d => {
+      if (!validState(d)) return send(res, 400);
+      state = d;
+      slots.remote.lastSeen = now();
+      broadcast();
+      send(res, 204);
+    });
+  }
+
+  send(res, 404);
 });
 
 server.listen(PORT, () => console.log('Pacchi in TV su porta ' + PORT));

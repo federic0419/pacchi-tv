@@ -4,30 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pacchi in TV</title>
-<meta name="description" content="Grafica da quiz televisivo con 20 pacchi rossi su uno studio blu, da proiettare su una TV e comandare dal telefono. Sul telefono il conduttore apre i pacchi e risponde alle offerte del banco; sulla TV ogni pacco si apre con un'animazione, il valore esce in grande e il tabellone blu e rosso cancella il premio. Ci sono le offerte in denaro, il cambio e la rivelazione finale del pacco del concorrente.">
+<meta name="description" content="Grafica da quiz televisivo con 20 pacchi su uno studio con luci e insegna dorata, da proiettare su una TV e comandare dal telefono.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-:root{color-scheme:dark;--bg:#0d1a6e;--bg2:#08104d;--ink:#fff;--soft:#c3cbff;--blue:#2f63ff;--red:#e0262f;--red2:#a3141c;--hl:#ffe14d;--line:rgba(255,255,255,.16)}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0d1a6e;--bg2:#08104d;--ink:#fff;--soft:#c3cbff;--blue:#2f63ff;--red:#e0262f;--red2:#a3141c;--hl:#ffe14d;--line:rgba(255,255,255,.16);--mont:Montserrat,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;margin:0}
-button,select{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;color:inherit}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--mont);overflow-x:clip}
+h1,h2{font-family:var(--mont);font-weight:900;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .view{display:none}.view.on{display:block}
-.yes{background:var(--hl);color:#1b1600;padding:0 20px;font-weight:700}
-.no{background:transparent;border:1.5px solid var(--ink);padding:0 20px;font-weight:700}
+.yes{background:var(--hl);color:#1b1600;padding:0 20px;font-weight:800}
+.no{background:transparent;border:1.5px solid var(--ink);padding:0 20px;font-weight:800}
 .t-lo{background:var(--blue)}.t-hi{background:var(--red)}
-.box{position:relative;border-radius:10px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Archivo Black",sans-serif;padding:0;border:0;overflow:hidden}
-.box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12%;transform:translateX(-50%);background:rgba(255,255,255,.92)}
-.box::after{content:"";position:absolute;top:50%;left:0;right:0;height:14%;transform:translateY(-50%);background:rgba(255,255,255,.92)}
-.box>span{position:relative;z-index:1;background:var(--red2);border:2px solid #fff;border-radius:50%;width:1.9em;height:1.9em;display:flex;align-items:center;justify-content:center;font-size:.8em}
+.gold{background:linear-gradient(180deg,#fff7c9 0%,#ffd968 38%,#d79a1f 58%,#ffe58e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="arcP" d="M8 46 Q60 4 112 46"/></defs></svg>
 
 <style>
 #home{min-height:100vh;padding:40px 20px}
@@ -52,89 +50,245 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 <a href="#telecomando"><i class="ti ti-device-mobile" aria-hidden="true"></i><h2>Telecomando</h2><span>Sul telefono: apri i pacchi e rispondi al banco</span></a>
 </div>
 <div class="how">Come fare
-<ol><li>Sulla TV o sul computer collegato alla TV apri questo indirizzo e scegli Schermo TV.</li><li>Sul telefono apri lo stesso indirizzo e scegli Telecomando.</li><li>Tocca i pacchi sul telefono: la TV si aggiorna da sola.</li></ol></div>
+<ol><li>Sulla TV o sul computer collegato alla TV apri questo indirizzo e scegli Schermo TV.</li><li>Sul telefono apri lo stesso indirizzo e scegli Telecomando.</li><li>Si collegano una sola TV e un solo telefono: chi apre il link dopo di te resta bloccato.</li></ol></div>
 </div>
 </section>
 
 <style>
-#tv{position:fixed;inset:0;overflow:hidden;background:var(--bg);background-image:radial-gradient(ellipse at 50% 45%,#2440c4 0%,var(--bg) 55%,var(--bg2) 100%)}
-.tvtop{position:absolute;left:0;right:0;top:0;height:11vh;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:rgba(5,10,50,.55);border-bottom:2px solid rgba(255,255,255,.12)}
-.tvtop .t{font-family:"Archivo Black",sans-serif;font-size:4.2vh}
-.minebox{display:flex;align-items:center;gap:1.6vw;font-size:2.6vh;font-weight:700;color:var(--soft)}
-.minebox .box{width:9vh;height:7vh;font-size:3.6vh;outline:.4vh solid var(--hl);outline-offset:.4vh}
-.tvctl{position:absolute;right:1vw;bottom:1.2vh;display:flex;gap:8px;z-index:20}
-.tvctl button{background:rgba(0,0,0,.35);padding:0 14px;font-size:14px;opacity:.7}
-.tvctl button:hover{opacity:1}
-#sndBtn.off{background:var(--hl);color:#1b1600;opacity:1;font-weight:700;animation:pulse 1s infinite alternate}
-.tvmain{position:absolute;top:13vh;bottom:12vh;left:2.5vw;right:2.5vw;display:grid;grid-template-columns:15vw minmax(0,1fr) 15vw;gap:2.5vw}
-.tcol{display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:.8vh}
-.tv-v{display:flex;align-items:center;justify-content:flex-end;padding:0 1.2vw;border-radius:.8vh;font-weight:700;font-size:2.7vh;font-variant-numeric:tabular-nums;transition:opacity .5s,transform .5s}
-.tv-v.gone{opacity:.15;transform:scale(.94)}
-.tv-v.hit{animation:hit 1s ease}
-@keyframes hit{0%,100%{transform:scale(1)}30%{transform:scale(1.12);background:#fff;color:#000}}
-.tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:1.8vh 1.4vw}
-.tgrid .box{width:100%;height:100%;font-size:5vh;transition:transform .3s,opacity .3s}
-.tgrid .box.is-mine{opacity:.35}
-.tgrid .box.open{background:rgba(255,255,255,.06);border:.25vh dashed rgba(255,255,255,.25)}
-.tgrid .box.open::before,.tgrid .box.open::after{display:none}
-.tgrid .box.open>span{background:none;border:0;width:auto;height:auto;flex-direction:column;line-height:1.1;font-size:2.8vh}
-.tgrid .box.open>span em{font-style:normal;font-family:Archivo,sans-serif;font-weight:600;font-size:1.8vh;color:var(--soft)}
-.tgrid .box.open>span b.lo{color:#9ab6ff}.tgrid .box.open>span b.hi{color:#ff9095}
-.tvbot{position:absolute;left:0;right:0;bottom:0;height:10vh;display:flex;align-items:center;justify-content:center;gap:6vw;background:rgba(5,10,50,.55);border-top:2px solid rgba(255,255,255,.12);font-size:2.6vh;color:var(--soft)}
-.tvbot b{color:var(--ink);font-family:"Archivo Black",sans-serif;font-weight:400;font-size:3.4vh;margin-left:1vw}
+#tv{position:fixed;inset:0;overflow:hidden;background:#040a26}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--mont)}
+#stage>*{position:absolute}
+.bg{left:0;top:0;width:1920px;height:1080px}
+.bulb{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:radial-gradient(circle,#fffef0 0 30%,#ffe27a 55%,rgba(255,190,40,0) 72%);animation:tw 1.4s infinite alternate}
+.bulb:nth-child(2n){animation-delay:.7s}
+@keyframes tw{from{opacity:1}to{opacity:.45}}
+.sign,.tab{border:9px solid transparent;background:linear-gradient(#b51d22,#76090d) padding-box,linear-gradient(180deg,#fff3b8,#e2ac3e 45%,#8f5c14 70%,#f7d777) border-box;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 40px rgba(255,190,60,.35)}
+.sign{left:680px;top:92px;width:560px;height:150px;border-radius:30px}
+.tab{left:805px;top:42px;width:310px;height:90px;border-radius:26px 26px 0 0}
+.seam{left:814px;top:92px;width:292px;height:12px;background:#ac1a1f}
+.ltxt{left:680px;top:52px;width:560px;text-align:center;line-height:1;filter:drop-shadow(0 4px 0 #4d2400) drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.ltxt b{display:block;font-weight:900}
+.ltxt .l1{font-size:50px;letter-spacing:1px;margin-top:6px}
+.ltxt .l2{font-size:104px;letter-spacing:-1px;margin-top:6px}
+.ribbon{left:780px;top:214px;width:360px;height:78px}
 </style>
-<section id="tv" class="view" aria-label="Schermo TV">
-<div class="tvtop"><div class="t">Il gioco dei pacchi</div><div class="minebox">Pacco del concorrente <div class="box" id="tvMine"><span>11</span></div></div></div>
-<div class="tvmain">
-<div class="tcol" id="tvLo"></div>
-<div class="tgrid" id="tvGrid"></div>
-<div class="tcol" id="tvHi"></div>
-</div>
-<div class="tvbot"><span>Media in gioco<b id="tvAvg">—</b></span><span id="tvStep">In attesa del telecomando</span></div>
-<div class="tvctl"><button id="sndBtn" class="off"><i class="ti ti-volume" aria-hidden="true"></i> Attiva i suoni</button><button id="fsBtn"><i class="ti ti-maximize" aria-hidden="true"></i> Schermo intero</button></div>
 
 <style>
-.fx{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,6,35,.78);opacity:0;pointer-events:none;transition:opacity .35s}
+.tcol{top:288px;width:262px;height:640px;display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:9px}
+.tcol.lo{left:78px}.tcol.hi{left:1580px}
+.tv-v{display:flex;align-items:center;justify-content:center;border-radius:13px;font-weight:800;font-size:40px;letter-spacing:-.5px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);border:3px solid transparent;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#2a74e8,#0f46a8 55%,#0b3a8c) padding-box,linear-gradient(180deg,#fff0b0,#c99331 50%,#ffe39a) border-box;box-shadow:0 0 0 2px rgba(0,0,30,.6),0 6px 14px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.22);transition:filter .4s}
+.hi .tv-v{background:linear-gradient(180deg,#ef3d36,#b8191c 55%,#930f13) padding-box,linear-gradient(180deg,#fff0b0,#c99331 50%,#ffe39a) border-box}
+.tcol .tv-v.gone{background:linear-gradient(180deg,#6b6f79,#43464e) padding-box,linear-gradient(180deg,#b9bcc4,#61646b) border-box;color:#a7aab2;text-decoration:line-through;text-decoration-thickness:4px;text-shadow:none}
+.tv-v.sm{font-size:31px}.tv-v.xs{font-size:26px}
+.tv-v.hit{animation:hit 1s ease}
+@keyframes hit{0%,100%{transform:scale(1)}30%{transform:scale(1.1);filter:brightness(2.2)}}
+.panel{left:410px;top:286px;width:1100px;height:664px;border-radius:24px;border:5px solid transparent;background:linear-gradient(180deg,#0e2366,#0a1a52) padding-box,linear-gradient(180deg,#ffe9a6,#c48d2c 50%,#ffe08c) border-box;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 50px rgba(80,160,255,.25),inset 0 0 40px rgba(0,0,0,.45)}
+.tgrid{position:absolute;inset:24px 40px 26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:18px 26px}
+.tgrid>div{position:relative;font-size:18.1px}
+</style>
+
+<style>
+.gift{position:relative;width:10em;height:7.5em}
+.gift>*{position:absolute}
+.g-body{left:.35em;right:.35em;top:1.75em;bottom:0;border-radius:.25em;overflow:hidden;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 .12em,transparent .12em .5em),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 .12em,transparent .12em .5em),linear-gradient(180deg,#f45a27,#d7401b);
+  box-shadow:inset 0 -.5em .8em rgba(80,10,0,.35),0 .45em .9em rgba(0,0,0,.5)}
+.g-lid{left:0;right:0;top:0;height:2.05em;border-radius:.3em;z-index:2;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 .12em,transparent .12em .5em),linear-gradient(180deg,#ff7440,#e64d22);
+  box-shadow:0 .3em .35em rgba(60,5,0,.45),inset 0 .15em 0 rgba(255,255,255,.25)}
+.gift i.rbv{position:absolute;left:50%;top:0;bottom:0;width:1.35em;transform:translateX(-50%);background:linear-gradient(90deg,#d9c9aa,#fff9ec 40%,#e6d7bb 75%,#cbb894)}
+.gift i.rbh{position:absolute;left:0;right:0;top:calc(50% - .65em);height:1.3em;background:linear-gradient(180deg,#d9c9aa,#fff9ec 40%,#e6d7bb 75%,#cbb894)}
+.g-glow{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse at 50% 30%,#fff6c8 0,#ffd257 35%,rgba(255,150,20,.6) 60%,rgba(255,120,0,0) 80%)}
+.g-med{left:50%;top:60%;width:3.7em;height:3.7em;transform:translate(-50%,-50%);border-radius:50%;z-index:3;display:flex;align-items:center;justify-content:center;transition:transform .4s,opacity .4s;
+  background:radial-gradient(circle at 40% 32%,#ef4a33,#b0231a 55%,#7d130e);border:.3em solid #f4c95e;box-shadow:0 0 0 .09em #7a4b0c,0 .25em .45em rgba(0,0,0,.55),inset 0 0 0 .12em rgba(255,255,255,.2)}
+.g-med span{font-weight:900;font-size:2.05em;color:#fff;letter-spacing:-.04em;text-shadow:0 .06em 0 rgba(0,0,0,.4)}
+.gift.mine .g-body{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 .12em,transparent .12em .5em),linear-gradient(180deg,#9858ec,#6b34c4)}
+.gift.mine .g-lid{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 .12em,transparent .12em .5em),linear-gradient(180deg,#a96cf5,#7d40d6)}
+.gift.mine i.rbv,.gift.mine i.rbh{background:linear-gradient(90deg,#c48a1f,#ffe9a3 45%,#e3ad3c 75%,#b87d17)}
+.gift.mine i.rbh{background:linear-gradient(180deg,#c48a1f,#ffe9a3 45%,#e3ad3c 75%,#b87d17)}
+.gift.mine .g-med{background:radial-gradient(circle at 40% 32%,#a466f2,#6a2fc4 60%,#4a1d92)}
+.gift.mine{filter:drop-shadow(0 0 .6em rgba(255,215,110,.75))}
+.gift .arc{left:50%;top:1.2em;width:6.6em;height:2.8em;transform:translateX(-50%);z-index:4;overflow:visible}
+.gift .arc text{font:900 12px var(--mont);fill:#ffe08a;stroke:#4a2a00;stroke-width:3px;paint-order:stroke;letter-spacing:1px}
+.gift.bow .g-lid::before,.gift.bow .g-lid::after{content:"";position:absolute;top:-1.7em;width:2.8em;height:1.9em;border:.5em solid #f2c24c;border-radius:50%;box-shadow:inset 0 0 0 .1em #a8740f}
+.gift.bow .g-lid::before{left:calc(50% - 2.7em);transform:rotate(-22deg)}
+.gift.bow .g-lid::after{left:calc(50% - .1em);transform:rotate(22deg)}
+.gift.open .g-lid{top:-.5em;height:1.5em;transform:perspective(12em) rotateX(48deg);z-index:0;background:linear-gradient(180deg,#b9361a,#8d250f)}
+.gift.open .g-body{top:1em}
+.g-in{position:absolute;inset:.45em .45em .5em;border-radius:.2em;background:radial-gradient(ellipse at 50% 35%,#fff7cf 0,#ffd660 30%,#f29a1c 62%,#a8410c 100%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 .8em rgba(120,40,0,.6)}
+.g-in b{font-weight:900;font-size:1.6em;color:#8a2c00;letter-spacing:-.03em;text-shadow:0 .05em 0 rgba(255,255,255,.5);white-space:nowrap;margin-top:-.3em}
+.g-in b.sm{font-size:1.25em}
+.g-in em{position:absolute;bottom:.35em;left:50%;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:.85em;line-height:1.3;padding:0 .7em;border-radius:.2em;color:#5a3300;background:linear-gradient(180deg,#fbe8a0,#d19c34);box-shadow:0 0 0 .08em #8a5d14}
+.g-in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff 0 .08em,transparent .1em),radial-gradient(circle at 78% 22%,#fff 0 .07em,transparent .09em),radial-gradient(circle at 70% 70%,#fff 0 .06em,transparent .08em),radial-gradient(circle at 30% 75%,#fff 0 .05em,transparent .07em)}
+</style>
+
+<style>
+.media{left:70px;top:966px;width:566px;height:92px;border-radius:14px;border:4px solid transparent;display:flex;align-items:center;justify-content:center;gap:16px;
+  background:linear-gradient(180deg,#123a8f,#0a2468) padding-box,linear-gradient(180deg,#e8f0ff,#7d93c4 50%,#dfe8ff) border-box;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 24px rgba(90,160,255,.35)}
+.media span{white-space:nowrap;font-weight:800;font-size:23px;text-transform:uppercase;letter-spacing:.5px}
+.media b.sm{font-size:40px}
+.media b{white-space:nowrap;font-weight:900;font-size:50px;letter-spacing:-1px;filter:drop-shadow(0 3px 0 #3d2200)}
+.step{left:656px;top:976px;width:620px;height:74px;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);background:linear-gradient(180deg,#ffe9a6,#c48d2c 50%,#ffe08c)}
+.step>div{position:absolute;inset:4px;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);background:linear-gradient(180deg,#163d94,#0b2366);display:flex;align-items:center;justify-content:center}
+.step span{font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.who{left:1410px;top:962px;width:440px;height:96px;border-radius:14px;border:4px solid #8d5f16;background:linear-gradient(180deg,#fdf0bd,#e9be58 45%,#f7df92);box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 26px rgba(255,200,80,.45);display:flex;align-items:center;padding-left:28px;gap:12px;color:#2a1c5a}
+.who span{font-weight:800;font-size:21px;line-height:1.05;text-transform:uppercase;text-align:center}
+.who b{font-weight:900;font-size:60px;min-width:76px;text-align:center;color:#6b2fc4;letter-spacing:-2px}
+.who .wg{position:absolute;right:-18px;top:-30px;font-size:10px}
+</style>
+
+<style>
+.tvctl{position:absolute;right:12px;top:12px;display:flex;gap:8px;z-index:30;flex-wrap:wrap;justify-content:flex-end}
+.tvctl button{background:rgba(0,0,0,.45);padding:0 14px;font-size:14px;font-weight:700;opacity:.7}
+.tvctl button:hover{opacity:1}
+#sndBtn.off{background:var(--hl);color:#1b1600;opacity:1;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.lock{position:absolute;inset:0;z-index:40;background:rgba(3,6,35,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+.lock[hidden]{display:none}
+.lock h2{font-size:clamp(26px,4vw,48px)}
+.lock p{color:var(--soft);max-width:46ch;margin:0;font-size:clamp(16px,2vw,22px)}
+.lock i{font-size:64px;color:var(--hl)}
+</style>
+
+<style>
+.fx{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,6,35,.8);opacity:0;pointer-events:none;transition:opacity .35s;font-family:var(--mont)}
 .fx.on{opacity:1}
-.rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,225,77,.16) 0 6deg,transparent 6deg 18deg);opacity:0;transform:scale(.4) rotate(0);transition:opacity .4s,transform .8s}
+.rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,225,77,.16) 0 6deg,transparent 6deg 18deg);opacity:0;transform:scale(.4);transition:opacity .4s,transform .8s}
 .fx.pop .rays{opacity:1;transform:scale(1);animation:spin 14s linear infinite}
 @keyframes spin{to{rotate:360deg}}
-.bb{position:relative;width:34vh;height:30vh;transform:scale(.2);transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.bb{position:relative;font-size:5.2vh;transform:scale(.2);transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.bb{margin-top:18vh}
 .fx.in .bb{transform:scale(1)}
 .fx.shake .bb{animation:shake .7s}
 @keyframes shake{0%,100%{rotate:0deg}20%{rotate:-6deg}40%{rotate:6deg}60%{rotate:-4deg}80%{rotate:3deg}}
-.bb .box{position:absolute;left:0;right:0;bottom:0;height:78%;font-size:9vh;border-radius:0 0 1.6vh 1.6vh}
-.bb .lid{position:absolute;left:-4%;right:-4%;top:0;height:26%;background:var(--red2);border-radius:1.2vh;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s;transform-origin:20% 100%}
-.bb .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:11.5%;transform:translateX(-50%);background:#fff}
-.bb .lid::after{content:"";position:absolute;left:50%;top:-40%;width:26%;height:60%;transform:translateX(-50%);border:1.2vh solid #fff;border-radius:50% 50% 0 0;border-bottom:0}
-.fx.pop .lid{transform:translate(-30vh,-40vh) rotate(-70deg);opacity:0}
-.fx.pop .bb .box{filter:brightness(.6)}
-.rv{position:absolute;font-family:"Archivo Black",sans-serif;font-size:13vh;padding:1vh 5vh;border-radius:2vh;transform:translateY(4vh) scale(.2);opacity:0;transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .3s;white-space:nowrap;box-shadow:0 0 0 1vh rgba(255,255,255,.9)}
-.fx.pop .rv{transform:translateY(-6vh) scale(1);opacity:1}
-.fx .sub{position:absolute;bottom:14vh;font-size:4vh;font-weight:700;opacity:0;transition:opacity .4s .3s}
+.fx.pop .g-lid{transform:translate(-6em,-8em) rotate(-55deg);opacity:0}
+.fx.pop .g-med,.fx.pop .arc{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.fx.pop .g-glow{opacity:1}
+.rv,.res{font-weight:900;white-space:nowrap;color:#fff;text-shadow:0 .05em 0 rgba(0,0,0,.35);border:.5vh solid transparent;border-radius:2.4vh;box-shadow:0 0 0 .3vh rgba(0,0,0,.5),0 0 6vh rgba(255,210,90,.55)}
+.rv.t-lo,.res.t-lo{background:linear-gradient(180deg,#2a74e8,#0f46a8 55%,#0b3a8c) padding-box,linear-gradient(180deg,#fff0b0,#c99331 50%,#ffe39a) border-box}
+.rv.t-hi,.res.t-hi{background:linear-gradient(180deg,#ef3d36,#b8191c 55%,#930f13) padding-box,linear-gradient(180deg,#fff0b0,#c99331 50%,#ffe39a) border-box}
+.rv{position:absolute;font-size:13vh;padding:1vh 5vh;transform:translateY(4vh) scale(.2);opacity:0;transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.fx.pop .rv{transform:translateY(-17vh) scale(1);opacity:1}
+.fx .sub{position:absolute;bottom:12vh;font-size:4.4vh;font-weight:900;text-transform:uppercase;opacity:0;transition:opacity .4s .3s;text-shadow:0 .3vh 0 rgba(0,0,0,.5)}
 .fx.pop .sub{opacity:1}
-.fx .sub.hi{color:#ff9095}.fx .sub.lo{color:#9ab6ff}
-.fx .lab{position:absolute;top:12vh;font-size:4vh;font-weight:700;color:var(--soft)}
-.stamp{position:absolute;font-family:"Archivo Black",sans-serif;font-size:20vh;padding:0 6vh;border:1.6vh solid currentColor;border-radius:3vh;transform:rotate(-12deg) scale(2.5);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.fx .sub.hi{color:#ff8a8f}.fx .sub.lo{color:#9ab6ff}
+.fx .lab{position:absolute;top:10vh;font-size:5vh;font-weight:900;text-transform:uppercase}
+.stamp{position:absolute;font-weight:900;font-size:20vh;padding:0 6vh;border:1.6vh solid currentColor;border-radius:3vh;transform:rotate(-12deg) scale(2.5);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .fx.in .stamp{transform:rotate(-12deg) scale(1);opacity:1}
 .stamp.no{color:#ff4d55}.stamp.ok{color:var(--hl)}
-</style>
-<div class="fx" id="fx" aria-live="polite"></div>
-
-<style>
-.ov{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(3,6,35,.82);opacity:0;pointer-events:none;transition:opacity .4s}
+.ov{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(3,6,35,.84);opacity:0;pointer-events:none;transition:opacity .4s;font-family:var(--mont)}
 .ov.on{opacity:1}
 .ov .ring{font-size:16vh;color:var(--hl);animation:ring 1.2s infinite}
 @keyframes ring{0%,50%,100%{rotate:0deg}10%,30%{rotate:-14deg}20%,40%{rotate:14deg}}
-.ov h2{font-size:7vh;margin:2vh 0}
-.ov .amt{font-family:"Archivo Black",sans-serif;font-size:16vh;color:var(--hl);line-height:1;font-variant-numeric:tabular-nums}
-.ov p{font-size:3.6vh;color:var(--soft);margin:3vh 0 0}
-.ov .pair{display:flex;gap:6vh;margin-top:4vh}
-.ov .pair .box{width:22vh;height:18vh;font-size:7vh}
-.ov .pair .box.me{outline:.6vh solid var(--hl);outline-offset:.6vh}
-.ov .res{font-family:"Archivo Black",sans-serif;font-size:13vh;padding:1vh 5vh;border-radius:2vh;margin:2vh 0}
+.ov h2{font-size:7vh;margin:2vh 0;text-transform:uppercase}
+.ov .amt{font-weight:900;font-size:17vh;line-height:1.05;font-variant-numeric:tabular-nums;filter:drop-shadow(0 .6vh 0 #4d2400)}
+.ov p{font-size:3.8vh;color:var(--soft);margin:3vh 0 0;font-weight:700}
+.ov .pair{display:flex;gap:8vh;margin-top:4vh;font-size:2.6vh}
+.ov .res{font-size:13vh;padding:1vh 5vh;margin:2vh 0}
 </style>
+
+<section id="tv" class="view" aria-label="Schermo TV">
+<div id="stage">
+<svg class="bg" viewBox="0 0 1920 1080" aria-hidden="true">
+<defs>
+<radialGradient id="gBg" cx="50%" cy="48%" r="72%"><stop offset="0" stop-color="#2448b0"/><stop offset=".5" stop-color="#0f2670"/><stop offset="1" stop-color="#040b2c"/></radialGradient>
+<pattern id="dotB" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3.6" fill="#4b98ff"/></pattern>
+<pattern id="dotR" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3.6" fill="#ff5a45"/></pattern>
+<linearGradient id="fL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fR" x1="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".15" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="mL"><rect x="0" y="330" width="460" height="700" fill="url(#fL)"/></mask>
+<mask id="mR"><rect x="1460" y="330" width="460" height="700" fill="url(#fR)"/></mask>
+<filter id="glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="lampW"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffd86a"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+<radialGradient id="lampB"><stop offset="0" stop-color="#eefaff"/><stop offset=".35" stop-color="#6fd0ff"/><stop offset="1" stop-color="#1a9cff" stop-opacity="0"/></radialGradient>
+<radialGradient id="lampR"><stop offset="0" stop-color="#fff0f0"/><stop offset=".35" stop-color="#ff6a6a"/><stop offset="1" stop-color="#ff2020" stop-opacity="0"/></radialGradient>
+<linearGradient id="conew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient>
+<linearGradient id="coneb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9edcff" stop-opacity=".55"/><stop offset="1" stop-color="#9edcff" stop-opacity="0"/></linearGradient>
+<linearGradient id="coner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a9a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a9a" stop-opacity="0"/></linearGradient>
+<radialGradient id="floor" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#3a62d0" stop-opacity=".55"/><stop offset="1" stop-color="#3a62d0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#gBg)"/>
+<rect x="0" y="330" width="460" height="700" fill="url(#dotB)" mask="url(#mL)"/>
+<rect x="1460" y="330" width="460" height="700" fill="url(#dotR)" mask="url(#mR)"/>
+<g fill="none" stroke="#5ccbff" stroke-linecap="round" filter="url(#glow)">
+<path d="M330 -10 Q960 330 1590 -10" stroke-width="13"/>
+<path d="M560 -10 Q960 190 1360 -10" stroke-width="9" opacity=".85"/>
+<path d="M-10 262 L600 286" stroke-width="7"/><path d="M1930 262 L1320 286" stroke-width="7"/>
+<path d="M-10 940 Q200 905 420 900" stroke-width="5" opacity=".7"/><path d="M1930 940 Q1720 905 1500 900" stroke-width="5" opacity=".7"/>
+</g>
+<g stroke="#5d6f9f" fill="none" opacity=".8"><path d="M-20 60 L690 170" stroke-width="5"/><path d="M-28 111 L682 221" stroke-width="5"/><path d="M-20,60 L17,118 L71,74 L108,133 L162,88 L199,147 L253,102 L290,161 L344,116 L381,175 L435,130 L472,189 L525,145 L563,203 L616,159 L654,217" stroke-width="2.5"/><path d="M1940 60 L1230 170" stroke-width="5"/><path d="M1948 111 L1238 221" stroke-width="5"/><path d="M1940,60 L1903,118 L1849,74 L1812,133 L1758,88 L1721,147 L1667,102 L1630,161 L1576,116 L1539,175 L1485,130 L1448,189 L1395,145 L1357,203 L1304,159 L1266,217" stroke-width="2.5"/><path d="M-20 300 L420 330" stroke-width="5"/><path d="M-22 330 L418 360" stroke-width="5"/><path d="M-20,300 L14,332 L52,305 L86,337 L124,310 L158,342 L195,315 L229,347 L267,320 L301,352 L339,324 L373,357 L411,329" stroke-width="2.5"/><path d="M1940 300 L1500 330" stroke-width="5"/><path d="M1942 330 L1502 360" stroke-width="5"/><path d="M1940,300 L1906,332 L1868,305 L1834,337 L1796,310 L1762,342 L1725,315 L1691,347 L1653,320 L1619,352 L1581,324 L1547,357 L1509,329" stroke-width="2.5"/></g>
+<polygon points="56,158 84,158 310,710 70,710" fill="url(#conew)" opacity=".5"/><rect x="50" y="124" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="70" cy="150" r="34" fill="url(#lampW)"/><circle cx="70" cy="150" r="11" fill="#fff"/><polygon points="201,183 229,183 425,735 185,735" fill="url(#coneb)" opacity=".5"/><rect x="195" y="149" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="215" cy="175" r="34" fill="url(#lampB)"/><circle cx="215" cy="175" r="11" fill="#fff"/><polygon points="316,203 344,203 520,755 280,755" fill="url(#conew)" opacity=".5"/><rect x="310" y="169" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="330" cy="195" r="34" fill="url(#lampW)"/><circle cx="330" cy="195" r="11" fill="#fff"/><polygon points="426,222 454,222 610,774 370,774" fill="url(#coneb)" opacity=".5"/><rect x="420" y="188" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="440" cy="214" r="34" fill="url(#lampB)"/><circle cx="440" cy="214" r="11" fill="#fff"/><polygon points="534,240 562,240 698,792 458,792" fill="url(#conew)" opacity=".5"/><rect x="528" y="206" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="548" cy="232" r="34" fill="url(#lampW)"/><circle cx="548" cy="232" r="11" fill="#fff"/><polygon points="1836,158 1864,158 1850,710 1610,710" fill="url(#conew)" opacity=".5"/><rect x="1830" y="124" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="1850" cy="150" r="34" fill="url(#lampW)"/><circle cx="1850" cy="150" r="11" fill="#fff"/><polygon points="1691,183 1719,183 1735,735 1495,735" fill="url(#coner)" opacity=".5"/><rect x="1685" y="149" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="1705" cy="175" r="34" fill="url(#lampR)"/><circle cx="1705" cy="175" r="11" fill="#fff"/><polygon points="1576,203 1604,203 1640,755 1400,755" fill="url(#conew)" opacity=".5"/><rect x="1570" y="169" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="1590" cy="195" r="34" fill="url(#lampW)"/><circle cx="1590" cy="195" r="11" fill="#fff"/><polygon points="1466,222 1494,222 1550,774 1310,774" fill="url(#coneb)" opacity=".5"/><rect x="1460" y="188" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="1480" cy="214" r="34" fill="url(#lampB)"/><circle cx="1480" cy="214" r="11" fill="#fff"/><polygon points="1358,240 1386,240 1462,792 1222,792" fill="url(#conew)" opacity=".5"/><rect x="1352" y="206" width="40" height="30" rx="8" fill="#1a2140" stroke="#3b4a7a" stroke-width="2"/><circle cx="1372" cy="232" r="34" fill="url(#lampW)"/><circle cx="1372" cy="232" r="11" fill="#fff"/>
+<ellipse cx="960" cy="1000" rx="980" ry="150" fill="url(#floor)"/>
+<g fill="none" stroke="#e9b94b">
+<ellipse cx="960" cy="985" rx="760" ry="92" stroke-width="5" opacity=".65"/>
+<ellipse cx="960" cy="1005" rx="880" ry="118" stroke-width="2.5" opacity=".4"/>
+</g>
+</svg>
+<div class="tab"></div><div class="sign"></div><div class="seam"></div>
+<i class="bulb" style="left:714px;top:96px"></i>
+<i class="bulb" style="left:714px;top:238px"></i>
+<i class="bulb" style="left:742px;top:96px"></i>
+<i class="bulb" style="left:742px;top:238px"></i>
+<i class="bulb" style="left:768px;top:96px"></i>
+<i class="bulb" style="left:768px;top:238px"></i>
+<i class="bulb" style="left:796px;top:96px"></i>
+<i class="bulb" style="left:796px;top:238px"></i>
+<i class="bulb" style="left:822px;top:238px"></i>
+<i class="bulb" style="left:850px;top:238px"></i>
+<i class="bulb" style="left:876px;top:238px"></i>
+<i class="bulb" style="left:904px;top:238px"></i>
+<i class="bulb" style="left:930px;top:238px"></i>
+<i class="bulb" style="left:958px;top:238px"></i>
+<i class="bulb" style="left:984px;top:238px"></i>
+<i class="bulb" style="left:1012px;top:238px"></i>
+<i class="bulb" style="left:1038px;top:238px"></i>
+<i class="bulb" style="left:1066px;top:238px"></i>
+<i class="bulb" style="left:1092px;top:238px"></i>
+<i class="bulb" style="left:1120px;top:96px"></i>
+<i class="bulb" style="left:1120px;top:238px"></i>
+<i class="bulb" style="left:1146px;top:96px"></i>
+<i class="bulb" style="left:1146px;top:238px"></i>
+<i class="bulb" style="left:1174px;top:96px"></i>
+<i class="bulb" style="left:1174px;top:238px"></i>
+<i class="bulb" style="left:1200px;top:96px"></i>
+<i class="bulb" style="left:1200px;top:238px"></i>
+<i class="bulb" style="left:684px;top:126px"></i>
+<i class="bulb" style="left:1236px;top:126px"></i>
+<i class="bulb" style="left:684px;top:154px"></i>
+<i class="bulb" style="left:1236px;top:154px"></i>
+<i class="bulb" style="left:684px;top:180px"></i>
+<i class="bulb" style="left:1236px;top:180px"></i>
+<i class="bulb" style="left:684px;top:208px"></i>
+<i class="bulb" style="left:1236px;top:208px"></i>
+<i class="bulb" style="left:836px;top:46px"></i>
+<i class="bulb" style="left:862px;top:46px"></i>
+<i class="bulb" style="left:890px;top:46px"></i>
+<i class="bulb" style="left:916px;top:46px"></i>
+<i class="bulb" style="left:944px;top:46px"></i>
+<i class="bulb" style="left:970px;top:46px"></i>
+<i class="bulb" style="left:998px;top:46px"></i>
+<i class="bulb" style="left:1024px;top:46px"></i>
+<i class="bulb" style="left:1052px;top:46px"></i>
+<i class="bulb" style="left:1078px;top:46px"></i>
+<i class="bulb" style="left:810px;top:72px"></i>
+<i class="bulb" style="left:1110px;top:72px"></i>
+<div class="ltxt"><b class="l1 gold">IL GIOCO DEI</b><b class="l2 gold">PACCHI</b></div>
+<svg class="ribbon" viewBox="0 0 360 78" aria-hidden="true"><defs><linearGradient id="itf" x1="0" x2="1"><stop offset="0" stop-color="#0a8a3a"/><stop offset=".33" stop-color="#14a84a"/><stop offset=".34" stop-color="#f4f4ee"/><stop offset=".66" stop-color="#ffffff"/><stop offset=".67" stop-color="#d81e2a"/><stop offset="1" stop-color="#b3121d"/></linearGradient></defs>
+<path d="M8 40 L40 30 L30 52 L10 60 Z" fill="#0a6e2e"/><path d="M352 40 L320 30 L330 52 L350 60 Z" fill="#8f0e17"/>
+<path d="M30 26 C 110 6, 140 60, 180 36 S 260 6, 330 26 L 330 52 C 260 32, 220 82, 180 62 S 110 30, 30 52 Z" fill="url(#itf)" stroke="rgba(0,0,0,.35)" stroke-width="2"/></svg>
+<div class="tcol lo" id="tvLo"></div>
+<div class="panel"><div class="tgrid" id="tvGrid"></div></div>
+<div class="tcol hi" id="tvHi"></div>
+<div class="media"><span>Media in gioco:</span><b class="gold" id="tvAvg">—</b></div>
+<div class="step"><div><span id="tvStep">In attesa del telecomando</span></div></div>
+<div class="who"><span>Pacco del<br>concorrente:</span><b id="tvMineN">11</b><div class="wg" id="tvMine"></div></div>
+</div>
+<div class="tvctl"><button id="sndBtn" class="off"><i class="ti ti-volume" aria-hidden="true"></i> Attiva i suoni</button><button id="fsBtn"><i class="ti ti-maximize" aria-hidden="true"></i> Schermo intero</button><button id="tvKick"><i class="ti ti-plug-x" aria-hidden="true"></i> Scollega telecomando</button></div>
+<div class="fx" id="fx" aria-live="polite"></div>
 <div class="ov" id="ov" aria-live="polite"></div>
+<div class="lock" id="tvLock" hidden><i class="ti ti-lock" aria-hidden="true"></i><h2>Schermo TV già in uso</h2><p>La grafica è già aperta su un altro schermo. Per spostarla qui, premi “Scollega la TV” sul telecomando, poi Riprova.</p><button class="yes" id="tvRetry">Riprova</button></div>
 </section>
 
 <style>
@@ -147,44 +301,48 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .rpanel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
 .rpanel h2{font-size:24px;margin-bottom:6px}
 .rpanel p{margin:0 0 10px;color:var(--soft)}
-.ramt{font-family:"Archivo Black",sans-serif;font-size:44px;color:var(--hl);line-height:1;margin:4px 0 12px}
+.ramt{font-weight:900;font-size:44px;color:var(--hl);line-height:1;margin:4px 0 12px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .cell{display:grid;gap:4px}
-.rgrid .box{width:100%;height:68px;font-size:22px}
-.rgrid .box.is-mine{outline:3px solid var(--hl);outline-offset:2px}
-.rgrid .box.open{background:transparent;border:1.5px dashed var(--line)}
-.rgrid .box.open::before,.rgrid .box.open::after{display:none}
-.rgrid .box.open>span{background:none;border:0;color:var(--soft);font-size:18px}
-.rgrid .box.pk{animation:pulse 1s infinite alternate}
-@keyframes pulse{to{transform:scale(1.06)}}
-.cap{text-align:center;font-weight:700;font-size:12px;white-space:nowrap;border-radius:6px;padding:2px 0;font-variant-numeric:tabular-nums}
+.box{position:relative;border-radius:10px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;padding:0;border:0;overflow:hidden;width:100%;height:64px;font-size:22px}
+.box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12%;transform:translateX(-50%);background:rgba(255,255,255,.92)}
+.box::after{content:"";position:absolute;top:50%;left:0;right:0;height:14%;transform:translateY(-50%);background:rgba(255,255,255,.92)}
+.box>span{position:relative;z-index:1;background:var(--red2);border:2px solid #fff;border-radius:50%;width:1.9em;height:1.9em;display:flex;align-items:center;justify-content:center;font-size:.8em}
+.box.is-mine{background:#7d40d6;outline:3px solid var(--hl);outline-offset:2px}
+.box.is-mine>span{background:#5b2aa6}
+.box.open{background:transparent;border:1.5px dashed var(--line)}
+.box.open::before,.box.open::after{display:none}
+.box.open>span{background:none;border:0;color:var(--soft);font-size:18px}
+.box.pk{animation:pulse 1s infinite alternate}
+.cap{text-align:center;font-weight:800;font-size:12px;white-space:nowrap;border-radius:6px;padding:2px 0;font-variant-numeric:tabular-nums;width:100%;border:0;display:block}
+input.cap{height:30px;font-size:14px;color:#fff;padding:0 2px;border:2px solid rgba(255,255,255,.55)}
+input.cap:focus{border-color:var(--hl);outline:none}
+input.cap.bad{border-color:#ff6a70;background:#5a1016}
 .cell.was .cap{opacity:.35;text-decoration:line-through}
+.rhelp{display:grid;gap:10px}
+.rhelp[hidden]{display:none}
+.rhelp .err{color:#ff8a8f;font-size:14px;min-height:20px}
 .rlog .lr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
 .rlog .lr:first-of-type{border-top:0}
 .rlog span:last-child{color:var(--soft)}
 .rnew{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .rnew label{font-size:14px;color:var(--soft)}
 .rnew select{background:var(--bg);border:1.5px solid var(--line);padding:0 12px;font-size:16px}
-.rvals summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:18px}
-.rvals textarea{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 ui-monospace,Menlo,monospace;margin:6px 0 8px}
-.rvals .err.ok{color:var(--hl)}
-.rvals .err{color:#ff8a8f;font-size:14px;min-height:20px;margin-bottom:8px}
-.rvals .note{font-size:13px;margin:10px 0 0}
+#rLock[hidden],#rMainWrap[hidden]{display:none}
+#rLock{text-align:center;padding:40px 20px;display:grid;gap:14px;justify-items:center}
+#rLock i{font-size:56px;color:var(--hl)}
+#rLock p{color:var(--soft);margin:0;max-width:40ch}
 </style>
 <section id="remote" class="view">
 <div class="rhead"><h1>Telecomando</h1><div id="rStatus"><i class="ti ti-loader-2" aria-hidden="true"></i> Collegamento…</div></div>
-<div class="rmain">
+<div id="rLock" hidden><i class="ti ti-lock" aria-hidden="true"></i><h2>Telecomando già in uso</h2><p>La partita è comandata da un altro telefono. Per usare questo, premi “Scollega telecomando” sulla TV, poi Riprova.</p><button class="yes" id="rRetry">Riprova</button></div>
+<div class="rmain" id="rMainWrap">
 <div class="rpanel" id="rPanel" aria-live="polite" aria-atomic="true"></div>
+<div class="rpanel rhelp" id="rHelp" hidden><p style="margin:0">Scrivi il valore sotto ogni pacco (Invio passa al pacco dopo). I valori si bloccano quando apri il primo pacco.</p><div class="err" id="rValErr" aria-live="polite"></div><div class="acts"><button class="no" id="rShuffle">Mescola</button><button class="no" id="rDefault">Lista standard</button></div></div>
 <div class="rgrid" id="rGrid" aria-label="Pacchi"></div>
 <div class="rpanel rlog" id="rLog"></div>
-<details class="rpanel rvals" id="rVals"><summary>Valori dei pacchi</summary>
-<p>Incolla o scrivi una riga per pacco: numero e valore, per esempio <b>1 500</b> o <b>2 75k</b>. Vanno bene anche 20 valori di fila, nell'ordine dei pacchi.</p>
-<textarea id="rText" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Valori dei pacchi"></textarea>
-<div class="err" id="rErr" aria-live="polite" aria-atomic="true"></div>
-<div class="acts"><button class="yes" id="rApply">Usa questi valori</button><button class="no" id="rShuffle">Mescola</button><button class="no" id="rDefault">Lista standard</button></div>
-<p class="note">I valori nuovi partono con una nuova partita.</p></details>
-<div class="rpanel rnew"><label for="rMine">Pacco del concorrente</label><select id="rMine"></select><button class="no" id="rNew"><i class="ti ti-refresh" aria-hidden="true"></i> Nuova partita</button></div>
+<div class="rpanel rnew"><label for="rMine">Pacco del concorrente</label><select id="rMine"></select><button class="no" id="rNew"><i class="ti ti-refresh" aria-hidden="true"></i> Nuova partita</button><button class="no" id="rKick"><i class="ti ti-plug-x" aria-hidden="true"></i> Scollega la TV</button></div>
 </div>
 </section>
 
@@ -198,8 +356,9 @@ function setVals(s){const src=s&&s.vals&&validVals(s.vals)?s.vals:DEFAULT_V;V={}
 setVals(null);
 const F=[.15,.25,.35,.5,.65,.8];
 const CAMBIO_ROUND=2;
-const eur=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
-const short=v=>v>=1000?(v/1000).toLocaleString('it-IT')+'k':String(v);
+const dots=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const eur=v=>dots(v)+' €';
+const kfmt=v=>v>=1000&&v%1000===0?(v/1000)+'k':dots(v);
 const tier=n=>RANK[n]>=10?'hi':'lo';
 const nice=x=>x<100?Math.round(x/5)*5:x<1000?Math.round(x/10)*10:x<10000?Math.round(x/100)*100:Math.round(x/1000)*1000;
 const $=id=>document.getElementById(id);
@@ -208,24 +367,41 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const fresh=(m,vals)=>({v:1,gid:Date.now(),seq:0,vals:vals||null,mine:m||11,opened:[],round:0,toOpen:3,phase:'open',offer:null,offers:[],deal:null});
 const PH=['open','offer','swap','final','end'];
-const valid=d=>d&&d.v===1&&Array.isArray(d.opened)&&Array.isArray(d.offers)&&NUMS.includes(d.mine)&&PH.includes(d.phase)&&d.opened.every(n=>NUMS.includes(n))&&(d.vals==null||validVals(d.vals));
+const valid=d=>!!d&&d.v===1&&Array.isArray(d.opened)&&Array.isArray(d.offers)&&NUMS.includes(d.mine)&&PH.includes(d.phase)&&d.opened.every(n=>NUMS.includes(n))&&(d.vals==null||validVals(d.vals));
 const closedOthers=s=>NUMS.filter(n=>n!==s.mine&&!s.opened.includes(n));
 const ev=s=>{const r=NUMS.filter(n=>!s.opened.includes(n)).map(n=>V[n]);return r.reduce((a,b)=>a+b,0)/r.length};
 const offerText=o=>o.kind==='cambio'?(o.status==='accettata'?'Cambio accettato, ora il '+Number(o.to):'Cambio rifiutato'):o.kind==='cambiofinale'?'Cambio finale, ora il '+Number(o.to):eur(Number(o.amt))+(o.status==='accettata'?' accettata':' rifiutata');
 
-const snapOf=d=>({exists:!!d,data:()=>d,metadata:{fromCache:false,hasPendingWrites:false}});
-const ref={
-  set:async d=>{const r=await fetch('/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw new Error('save')},
-  onSnapshot:(next,err)=>{const es=new EventSource('/events');es.onmessage=e=>{try{next(snapOf(JSON.parse(e.data)))}catch(x){}};return()=>es.close()}
-};
-const dbReady=Promise.resolve(ref);
+/* ---------- collegamento esclusivo ---------- */
+const TK={};
+const jpost=(u,b,h)=>fetch(u,{method:'POST',headers:{'content-type':'application/json',...(h||{})},body:JSON.stringify(b)});
+async function claim(role){
+  let t=null;try{t=localStorage.getItem('pacchi-'+role)}catch(e){}
+  const r=await jpost('/claim',{role,token:t});
+  if(r.status===409)return null;
+  if(!r.ok)throw new Error('claim');
+  const j=await r.json();TK[role]=j.token;try{localStorage.setItem('pacchi-'+role,j.token)}catch(e){}
+  return j.token;
+}
+function subscribe(role,next,lost){
+  let es=null,dead=false;
+  const retry=()=>setTimeout(async()=>{if(dead)return;try{const t=await claim(role);if(t===null){dead=true;lost()}else open()}catch(x){retry()}},1500);
+  const open=()=>{
+    if(dead)return;
+    es=new EventSource('/events?role='+role+'&token='+encodeURIComponent(TK[role]));
+    es.onmessage=e=>{try{next(JSON.parse(e.data))}catch(x){}};
+    es.addEventListener('kicked',()=>{es.close();dead=true;lost()});
+    es.onerror=()=>{if(es.readyState===2)retry()};
+  };
+  open();
+  return()=>{dead=true;if(es)es.close()};
+}
 
 /* ---------- suoni ---------- */
 const sfx=(()=>{
-  let ac=null,on=false,master=null,ringT=null;
+  let ac=null,on=false,master=null,ringT=null,nb=null;
   const now=()=>ac.currentTime;
   function tone(f,t0,d,type,v,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.3,t0+.012);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+.05)}
-  let nb=null;
   function noise(t0,d,v,fc,fc2){if(!nb){nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
     const n=ac.createBufferSource();n.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(fc,t0);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,t0+d);
     const g=ac.createGain();g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);n.connect(f);f.connect(g);g.connect(master);n.start(t0);n.stop(t0+d+.05)}
@@ -261,24 +437,31 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ---------- TV ---------- */
-let T=null,target=null,Q=[],busy=false,qs=null,tvInit=false;
-function tvBox(n,s,end){
-  const v=V[n],isMine=n===s.mine,open=s.opened.includes(n)||(end&&!isMine);
-  if(open)return `<div class="box open" data-n="${n}"><span><em>${n}</em><b class="${tier(n)}">${eur(v)}</b></span></div>`;
-  return `<div class="box${isMine?' is-mine':''}" data-n="${n}"><span>${n}</span></div>`;
+const ARC='<svg class="arc" viewBox="0 0 120 50" aria-hidden="true"><text><textPath href="#arcP" startOffset="50%" text-anchor="middle">IL TUO PACCO</textPath></text></svg>';
+function gift(n,cls){
+  cls=cls||'';
+  return `<div class="gift ${cls}"><div class="g-body"><i class="rbv"></i><i class="rbh"></i><i class="g-glow"></i></div><div class="g-lid"><i class="rbv"></i></div>${cls.includes('nomed')?'':`<div class="g-med"><span>${n}</span></div>`}${cls.includes('mine')&&!cls.includes('nolab')?ARC:''}</div>`;
 }
+function giftOpen(n){const t=eur(V[n]);return `<div class="gift open"><div class="g-lid"></div><div class="g-body"><div class="g-in"><b class="${t.length>9?'sm':''}">${t}</b><em>${n}</em></div></div></div>`}
+let T=null,target=null,Q=[],busy=false,qs=null,tvInit=false;
+function setStep(t){const e=$('tvStep');e.textContent=t;e.style.fontSize=t.length>26?'24px':t.length>21?'27px':''}
+function fit(){const st=$('stage'),k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`}
 function renderTV(){
   const s=T,end=s.phase==='end';
   setVals(s);
   const gone=new Set(s.opened);
   if(end)NUMS.forEach(n=>{if(n!==s.mine)gone.add(n)});
-  const row=n=>`<div class="tv-v t-${tier(n)}${gone.has(n)?' gone':''}" data-n="${n}">${eur(V[n])}</div>`;
+  const row=n=>{const t=eur(V[n]);return `<div class="tv-v${t.length>11?' xs':t.length>9?' sm':''}${gone.has(n)?' gone':''}" data-n="${n}">${t}</div>`};
   $('tvLo').innerHTML=ORDER.slice(0,10).map(row).join('');
   $('tvHi').innerHTML=ORDER.slice(10).map(row).join('');
-  $('tvGrid').innerHTML=NUMS.map(n=>tvBox(n,s,end)).join('');
-  $('tvMine').innerHTML=`<span>${s.mine}</span>`;
-  $('tvAvg').textContent=eur(ev(s));
-  $('tvStep').textContent=s.idle?'In attesa del telecomando':s.phase==='open'?`Giro ${s.round+1}: da aprire ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}`:s.phase==='end'?'Partita finita':'Il banco è al telefono';
+  $('tvGrid').innerHTML=NUMS.map(n=>{
+    const isMine=n===s.mine,open=s.opened.includes(n)||(end&&!isMine);
+    return `<div data-n="${n}">${isMine?gift(n,'mine'):open?giftOpen(n):gift(n,'')}</div>`;
+  }).join('');
+  $('tvMineN').textContent=s.mine;
+  $('tvMine').innerHTML=gift(s.mine,'mine bow nomed nolab');
+  {const t=eur(ev(s));$('tvAvg').textContent=t;$('tvAvg').classList.toggle('sm',t.length>9)}
+  setStep(s.idle?'In attesa del telecomando':s.phase==='open'?(s.opened.length===0&&s.round===0?'Scegli il primo pacco':`Giro ${s.round+1}: da aprire ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}`):s.phase==='end'?'Partita finita':'Il banco è al telefono');
   renderOverlay();
 }
 function renderOverlay(){
@@ -286,19 +469,19 @@ function renderOverlay(){
   if(busy){o.classList.remove('on');sfx.stopRing();return}
   let h='';
   if(s.phase==='offer'&&s.offer?.kind==='soldi'){
-    h=`<i class="ti ti-phone-call ring" aria-hidden="true"></i><h2>Il banco offre</h2><div class="amt" data-count="${Number(s.offer.amt)}">0 €</div><p>Accetti o rifiuti?</p>`;
+    h=`<i class="ti ti-phone-call ring" aria-hidden="true"></i><h2>Il banco offre</h2><div class="amt gold" data-count="${Number(s.offer.amt)}">0 €</div><p>Accetti o rifiuti?</p>`;
   }else if(s.phase==='offer'){
     h=`<i class="ti ti-arrows-exchange ring" aria-hidden="true"></i><h2>Il banco propone il cambio</h2><p>Il concorrente può scambiare il pacco ${s.mine} con un altro pacco chiuso.</p>`;
   }else if(s.phase==='swap'){
     h=`<i class="ti ti-arrows-exchange ring" aria-hidden="true"></i><h2>Cambio accettato</h2><p>Il concorrente sceglie il nuovo pacco…</p>`;
   }else if(s.phase==='final'&&s.offer){
     const other=closedOthers(s)[0];
-    h=`<h2>Ultima offerta</h2><div class="amt" data-count="${Number(s.offer.amt)}">0 €</div><div class="pair"><div class="box me"><span>${s.mine}</span></div><div class="box"><span>${other}</span></div></div><p>Accetta, tiene il ${s.mine} o cambia con il ${other}?</p>`;
+    h=`<h2>Ultima offerta</h2><div class="amt gold" data-count="${Number(s.offer.amt)}">0 €</div><div class="pair">${gift(s.mine,'mine')}${gift(other,'')}</div><p>Accetta, tiene il ${s.mine} o cambia con il ${other}?</p>`;
   }else if(s.phase==='end'){
     const mv=V[s.mine];
     if(s.deal!=null){
       const d=Number(s.deal);
-      h=`<h2>Il concorrente ha venduto per</h2><div class="amt">${eur(d)}</div><p>Nel pacco ${s.mine} c'erano</p><div class="res t-${tier(s.mine)}">${eur(mv)}</div><p>${d>mv?'Affare fatto: il banco ci ha rimesso!':d<mv?'Peccato: il pacco valeva di più.':'Pari e patta.'}</p>`;
+      h=`<h2>Il concorrente ha venduto per</h2><div class="amt gold">${eur(d)}</div><p>Nel pacco ${s.mine} c'erano</p><div class="res t-${tier(s.mine)}">${eur(mv)}</div><p>${d>mv?'Affare fatto: il banco ci ha rimesso!':d<mv?'Peccato: il pacco valeva di più.':'Pari e patta.'}</p>`;
     }else{
       h=`<h2>Il concorrente vince</h2><div class="res t-${tier(s.mine)}">${eur(mv)}</div><p>Era nel pacco ${s.mine}.</p>`;
     }
@@ -319,9 +502,9 @@ function countUp(el,to){
 }
 async function playOpen(n){
   const v=V[n],fx=$('fx');
-  $('tvStep').textContent='Si apre il pacco '+n;
+  setStep('Si apre il pacco '+n);
   fx.className='fx';
-  fx.innerHTML=`<div class="rays"></div><div class="lab">Pacco numero ${n}</div><div class="bb"><div class="lid"></div><div class="box"><span>${n}</span></div></div><div class="rv t-${tier(n)}">${eur(v)}</div><div class="sub ${tier(n)}">${RANK[n]>=17?'Esce un premio alto!':RANK[n]>=10?'Via un valore rosso':'Un valore blu in meno'}</div>`;
+  fx.innerHTML=`<div class="rays"></div><div class="lab">Pacco numero ${n}</div><div class="bb">${gift(n,'')}</div><div class="rv t-${tier(n)}">${eur(v)}</div><div class="sub ${tier(n)}">${RANK[n]>=17?'Esce un premio alto!':RANK[n]>=10?'Via un valore rosso':'Un valore blu in meno'}</div>`;
   await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');sfx.whoosh();
   await wait(RM?300:700);fx.classList.add('shake');sfx.roll(.75);
   await wait(RM?100:750);fx.classList.add('pop');sfx.reveal(RANK[n]);
@@ -344,7 +527,7 @@ async function playStamp(o){
 async function playReveal(s){
   const n=s.mine,v=V[n],fx=$('fx');
   fx.className='fx';
-  fx.innerHTML=`<div class="rays"></div><div class="lab">Il pacco del concorrente</div><div class="bb"><div class="lid"></div><div class="box"><span>${n}</span></div></div><div class="rv t-${tier(n)}">${eur(v)}</div>`;
+  fx.innerHTML=`<div class="rays"></div><div class="lab">Il pacco del concorrente</div><div class="bb">${gift(n,'mine nolab')}</div><div class="rv t-${tier(n)}">${eur(v)}</div>`;
   await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');sfx.whoosh();
   await wait(RM?300:1200);fx.classList.add('shake');sfx.roll(.95);
   await wait(RM?100:900);fx.classList.add('pop');sfx.fanfare();
@@ -379,47 +562,60 @@ function onTVData(d){
   if(d.phase!=='end')qs.end=false;
   if(Q.length)run();else if(!busy){T=clone(d);renderTV()}
 }
-async function startTV(){
+let unsubTV=null,armKickTV=false;
+async function connectTV(){
+  $('tvLock').hidden=true;
+  let t;
+  try{t=await claim('tv')}catch(e){$('tvStep').textContent='Server non raggiungibile, riprovo…';setTimeout(connectTV,4000);return}
+  if(t===null){$('tvLock').hidden=false;return}
+  tvInit=false;
+  unsubTV=subscribe('tv',onTVData,()=>{$('tvLock').hidden=false});
+}
+function startTV(){
+  fit();addEventListener('resize',fit);
   T={...fresh(11),gid:0,idle:true};renderTV();
   $('sndBtn').onclick=()=>{const b=$('sndBtn');
     if(sfx.on){sfx.off();b.classList.add('off');b.innerHTML='<i class="ti ti-volume" aria-hidden="true"></i> Attiva i suoni'}
     else if(sfx.init()){b.classList.remove('off');b.innerHTML='<i class="ti ti-volume" aria-hidden="true"></i> Suoni attivi';sfx.yes()}};
   $('fsBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fsBtn').textContent='Usa lo schermo intero del browser (F11)'}};
-  await dbReady;
-  if(!ref){$('tvStep').textContent='Entra con il tuo account Claude per collegare il telecomando';return}
-  const tm=setTimeout(()=>{$('tvStep').textContent='Collegamento lento, riprovo…'},10000);
-  ref.onSnapshot(snap=>{
-    if(snap.metadata.fromCache&&!snap.exists)return;
-    if(!snap.metadata.fromCache)clearTimeout(tm);
-    onTVData(snap.exists?snap.data():null);
-  },()=>{clearTimeout(tm);$('tvStep').textContent='Collegamento perso: ricarica la pagina'});
+  $('tvKick').onclick=async()=>{const b=$('tvKick');
+    if(!armKickTV){armKickTV=true;b.textContent='Tocca ancora per scollegare';setTimeout(()=>{armKickTV=false;b.innerHTML='<i class="ti ti-plug-x" aria-hidden="true"></i> Scollega telecomando'},4000);return}
+    armKickTV=false;
+    try{const r=await jpost('/release',{role:'remote',token:TK.tv});b.textContent=r.ok?'Telecomando scollegato':'Non riuscito'}catch(e){b.textContent='Non riuscito'}
+    setTimeout(()=>{b.innerHTML='<i class="ti ti-plug-x" aria-hidden="true"></i> Scollega telecomando'},3000)};
+  $('tvRetry').onclick=connectTV;
+  connectTV();
 }
 
 /* ---------- telecomando ---------- */
-let S=fresh(11),loaded=false,writing=false,dirty=false,offline=false;
+let S=fresh(11),loaded=false,writing=false,dirty=false;
 function status(t,ic){$('rStatus').innerHTML=`<i class="ti ti-${ic}" aria-hidden="true"></i> `;$('rStatus').append(t)}
+function lostRemote(){loaded=false;$('rLock').hidden=false;$('rMainWrap').hidden=true;status('Non collegato','lock')}
 async function save(){
-  if(!ref)return;
   if(writing){dirty=true;return}
   writing=true;status('Invio alla TV…','loader-2');
-  try{do{dirty=false;await ref.set(clone(S))}while(dirty);status('TV aggiornata','device-tv')}
-  catch(e){status('Non riesco a inviare alla TV','alert-triangle')}
+  try{do{dirty=false;const r=await jpost('/state',S,{'x-token':TK.remote});if(r.status===403){lostRemote();throw new Error('lost')}if(!r.ok)throw new Error('save')}while(dirty);status('TV aggiornata','device-tv')}
+  catch(e){if(loaded)status('Non riesco a inviare alla TV','alert-triangle')}
   writing=false;
 }
 function commit(){S.seq++;renderRemote();save()}
+const canEdit=()=>loaded&&S.phase==='open'&&S.opened.length===0;
 function makeOffer(final){
   if(!final&&S.round===CAMBIO_ROUND)S.offer={kind:'cambio'};
   else S.offer={kind:'soldi',amt:nice(ev(S)*F[Math.min(S.round,F.length-1)])};
   S.phase=final?'final':'offer';
 }
 function nextRound(){S.round++;S.toOpen=Math.min(3,closedOthers(S).length-1);S.phase='open';S.offer=null}
+let bad=new Set(),vt=null;
 function tap(n){
   if(!loaded)return;
+  if(S.phase==='open'&&S.opened.length===0&&bad.size){$('rValErr').textContent='Correggi i valori segnati in rosso prima di iniziare.';return}
   if(S.phase==='swap'){
     if(n===S.mine||S.opened.includes(n))return;
     S.offers.push({kind:'cambio',status:'accettata',to:n});S.mine=n;nextRound();commit();return;
   }
   if(S.phase!=='open'||n===S.mine||S.opened.includes(n))return;
+  clearTimeout(vt);
   S.opened.push(n);S.toOpen--;
   const left=closedOthers(S).length;
   if(left===1){S.round=F.length-1;makeOffer(true)}else if(S.toOpen===0)makeOffer(false);
@@ -438,16 +634,60 @@ function act(a){
     S.phase='end';commit();
   }
 }
+function parseNum(t){
+  const m=String(t).toLowerCase().replace(/€|euro?/g,'').replace(/\s+/g,'').match(/^(\d+(?:[.,]\d+)*)(k|mila)?$/);
+  if(!m)return null;
+  const n=m[2]?parseFloat(m[1].replace(/\./g,'').replace(',','.'))*1000:Number(m[1].replace(/[.,]/g,''));
+  return Number.isFinite(n)&&n<1e9?Math.round(n):null;
+}
+function buildGrid(){
+  $('rGrid').innerHTML=NUMS.map(n=>`<div class="cell" id="c${n}"><button class="box" data-n="${n}"><span>${n}</span></button><div id="w${n}"></div></div>`).join('');
+}
+function valInput(n,inp){
+  const v=parseNum(inp.value);
+  if(v==null)bad.add(n);else{bad.delete(n);const o={};NUMS.forEach(k=>o[k]=V[k]);o[n]=v;S.vals=o;setVals(S)}
+  inp.classList.toggle('bad',bad.has(n));
+  $('rValErr').textContent=bad.size?'Valore non valido: pacco '+[...bad].sort((a,b)=>a-b).join(', '):'';
+  NUMS.forEach(k=>{const i=$('v'+k);if(i){i.classList.toggle('t-hi',tier(k)==='hi');i.classList.toggle('t-lo',tier(k)==='lo')}});
+  clearTimeout(vt);
+  if(!bad.size)vt=setTimeout(()=>{if(canEdit())commit()},600);
+}
+function renderGrid(){
+  const s=S,edit=canEdit();
+  NUMS.forEach(n=>{
+    const v=V[n],isMine=n===s.mine,open=s.opened.includes(n),pk=s.phase==='swap'&&!isMine&&!open;
+    const cell=$('c'+n),b=cell.firstElementChild,w=$('w'+n);
+    cell.className='cell'+(open?' was':'');
+    b.className='box'+(isMine?' is-mine':'')+(open?' open':'')+(pk?' pk':'');
+    b.setAttribute('aria-label',`Pacco ${n}, ${eur(v)}${isMine?', del concorrente':open?', aperto':''}`);
+    if(edit){
+      let inp=$('v'+n);
+      if(!inp){
+        w.innerHTML=`<input class="cap" id="v${n}" inputmode="decimal" enterkeyhint="${n<20?'next':'done'}" autocomplete="off" aria-label="Valore del pacco ${n}">`;
+        inp=$('v'+n);
+        inp.addEventListener('input',()=>valInput(n,inp));
+        inp.addEventListener('blur',()=>{if(!bad.has(n))inp.value=kfmt(V[n])});
+        inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=$('v'+(n+1));if(nx){nx.focus();nx.select()}else inp.blur()}});
+        inp.addEventListener('focus',()=>inp.select());
+      }
+      inp.className='cap t-'+tier(n)+(bad.has(n)?' bad':'');
+      if(document.activeElement!==inp&&!bad.has(n))inp.value=kfmt(v);
+    }else{
+      const key='ro|'+v+'|'+tier(n);
+      if(w.dataset.k!==key){w.dataset.k=key;w.innerHTML=`<div class="cap t-${tier(n)}">${eur(v)}</div>`}
+    }
+    if(edit)w.dataset.k='';
+  });
+  $('rHelp').hidden=!edit;
+  if(!edit)bad.clear();
+}
 function renderRemote(){
   setVals(S);
-  const s=S,end=s.phase==='end',mv=V[s.mine];
-  $('rGrid').innerHTML=NUMS.map(n=>{
-    const v=V[n],isMine=n===s.mine,open=s.opened.includes(n);
-    const pk=s.phase==='swap'&&!isMine&&!open;
-    return `<div class="cell${open?' was':''}"><button class="box${isMine?' is-mine':''}${open?' open':''}${pk?' pk':''}" data-n="${n}" aria-label="Pacco ${n}, ${eur(v)}${isMine?', del concorrente':open?', aperto':''}"><span>${n}</span></button><div class="cap t-${tier(n)}">${eur(v)}</div></div>`;
-  }).join('');
+  const s=S,mv=V[s.mine];
+  renderGrid();
   const P=$('rPanel');let h;
-  if(s.phase==='open')h=`<h2>Apri ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}</h2><p>Giro ${s.round+1}. Il concorrente ha il ${s.mine} (${eur(mv)}). Media in gioco ${eur(ev(s))}.</p>`;
+  if(s.phase==='open'&&s.opened.length===0)h=`<h2>Prima di iniziare</h2><p>Controlla i valori sotto i pacchi e il pacco del concorrente (ora il ${s.mine}, ${eur(mv)}). Poi tocca il primo pacco da aprire.</p>`;
+  else if(s.phase==='open')h=`<h2>Apri ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}</h2><p>Giro ${s.round+1}. Il concorrente ha il ${s.mine} (${eur(mv)}). Media in gioco ${eur(ev(s))}.</p>`;
   else if(s.phase==='offer'&&s.offer.kind==='soldi')h=`<h2>Il banco offre</h2><div class="ramt">${eur(s.offer.amt)}</div><div class="acts"><button class="yes" data-a="acc">Accetta</button><button class="no" data-a="rif">Rifiuta</button></div>`;
   else if(s.phase==='offer')h=`<h2>Il banco propone il cambio</h2><p>Il concorrente scambia il ${s.mine} con un altro pacco chiuso?</p><div class="acts"><button class="yes" data-a="acc">Accetta il cambio</button><button class="no" data-a="rif">Tiene il ${s.mine}</button></div>`;
   else if(s.phase==='swap')h=`<h2>Scegli il nuovo pacco</h2><p>Tocca il pacco che il concorrente prende al posto del ${s.mine}.</p>`;
@@ -458,75 +698,35 @@ function renderRemote(){
   $('rMine').value=String(s.mine);
 }
 function newGame(){S=fresh(Number($('rMine').value)||11,S.vals);S.seq=1;renderRemote();save()}
-const fmtK=v=>v>=1000&&v%1000===0?(v/1000)+'k':String(v);
-const valsText=o=>NUMS.map(n=>n+' '+fmtK(Math.round(Number(o[n])))).join('\n');
-function parseNum(t){
-  const m=String(t).toLowerCase().replace(/€|euro?/g,'').trim().match(/^(\d+(?:[.,]\d+)*)\s*(k|mila)?$/);
-  if(!m)return null;
-  const n=m[2]?parseFloat(m[1].replace(/\./g,'').replace(',','.'))*1000:Number(m[1].replace(/[.,]/g,''));
-  return Number.isFinite(n)&&n<1e9?Math.round(n):null;
+let armKickR=false;
+async function connectRemote(){
+  $('rLock').hidden=true;$('rMainWrap').hidden=false;status('Collegamento…','loader-2');
+  let t;
+  try{t=await claim('remote')}catch(e){status('Server non raggiungibile, riprovo…','loader-2');setTimeout(connectRemote,4000);return}
+  if(t===null){lostRemote();return}
+  let first=true;
+  subscribe('remote',d=>{
+    if(first){first=false;loaded=true;S=valid(d)?clone(d):fresh(11);status(valid(d)?'Collegato: partita in corso':'Collegato','device-tv');renderRemote();return}
+    if(writing)return;
+    if(valid(d)&&(d.gid!==S.gid||d.seq>S.seq)){S=clone(d);renderRemote()}
+  },lostRemote);
 }
-function parseVals(txt){
-  txt=txt.replace(/[ \t]*(k|mila)\b/gi,'$1').replace(/[ \t]*(€|euro?)/gi,'');
-  const lines=txt.split('\n').map(l=>l.trim()).filter(Boolean);
-  if(!lines.length)return{err:'Scrivi i valori dei 20 pacchi.'};
-  const pr=/^(\d{1,2})\s*(?:[:=\-–)]\s*|\s+)(\S+)$/;
-  const out={};
-  if(lines.length>1&&lines.every(l=>pr.test(l))){
-    for(const l of lines){const[,a,b]=l.match(pr),n=Number(a),v=parseNum(b);
-      if(!NUMS.includes(n))return{err:'Il pacco '+n+' non esiste: vanno da 1 a 20.'};
-      if(n in out)return{err:'Il pacco '+n+' è scritto due volte.'};
-      if(v==null)return{err:'Non capisco il valore del pacco '+n+': '+b};
-      out[n]=v}
-    const miss=NUMS.filter(n=>!(n in out));
-    if(miss.length)return{err:'Manca'+(miss.length>1?'no i pacchi ':' il pacco ')+miss.join(', ')+'.'};
-    return{vals:out};
-  }
-  const toks=txt.split(/[\s;]+/).filter(Boolean);
-  if(toks.length!==20)return{err:'Servono 20 valori: ne ho trovati '+toks.length+'. Oppure scrivi una riga per pacco, tipo 1 500.'};
-  for(let i=0;i<20;i++){const v=parseNum(toks[i]);if(v==null)return{err:'Non capisco il valore numero '+(i+1)+': '+toks[i]};out[i+1]=v}
-  return{vals:out};
-}
-let armApply=false;
-function initVals(){
-  const ta=$('rText'),err=$('rErr'),say=(t,ok)=>{err.textContent=t;err.classList.toggle('ok',!!ok)};
-  const fill=()=>{if(document.activeElement!==ta){setVals(S);ta.value=valsText(V)}};
-  fill();
-  $('rVals').addEventListener('toggle',fill);
-  ta.addEventListener('input',()=>{err.textContent='';armApply=false;$('rApply').textContent='Usa questi valori'});
-  $('rApply').onclick=()=>{
-    const r=parseVals(ta.value);
-    if(r.err){say(r.err);return}
-    if(S.opened.length&&S.phase!=='end'&&!armApply){armApply=true;$('rApply').textContent='Conferma: ricomincia la partita';err.textContent='La partita in corso ricomincia da capo.';return}
-    armApply=false;$('rApply').textContent='Usa questi valori';
-    S=fresh(Number($('rMine').value)||S.mine||11,r.vals);S.seq=1;renderRemote();save();
-    ta.value=valsText(r.vals);say('Fatto: nuova partita con i tuoi valori.',1);
-  };
-  $('rShuffle').onclick=()=>{const r=parseVals(ta.value);const vs=NUMS.map(n=>(r.vals||V)[n]);for(let i=vs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vs[i],vs[j]]=[vs[j],vs[i]]}const o={};NUMS.forEach((n,i)=>o[n]=vs[i]);ta.value=valsText(o);say('Mescolati: premi Usa questi valori per giocare.',1)};
-  $('rDefault').onclick=()=>{ta.value=valsText(DEFAULT_V);say('Lista standard pronta: premi Usa questi valori.',1)};
-}
-async function startRemote(){
+function startRemote(){
   $('rMine').innerHTML=NUMS.map(n=>`<option value="${n}">${n}</option>`).join('');
-  renderRemote();
-  $('rGrid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)tap(+b.dataset.n)});
+  buildGrid();renderRemote();
+  $('rGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b)tap(+b.dataset.n)});
   $('rPanel').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='new')newGame();else if(a)act(a)});
   $('rNew').onclick=newGame;
-  initVals();
-  await dbReady;
-  if(!ref){loaded=true;status('Non collegato alla TV: entra con il tuo account Claude','plug-off');return}
-  const tm=setTimeout(()=>{if(!loaded)status('Collegamento lento…','loader-2')},10000);
-  ref.onSnapshot(snap=>{
-    const d=snap.exists?snap.data():null;
-    if(!loaded){
-      if(snap.metadata.fromCache){if(valid(d)){S=clone(d);renderRemote()}return}
-      loaded=true;clearTimeout(tm);
-      S=valid(d)?clone(d):fresh(11);
-      status(valid(d)?'Collegato: partita in corso':'Collegato: tocca un pacco per iniziare','device-tv');
-      renderRemote();$('rText').value=valsText(V);return;
-    }
-    if(snap.metadata.hasPendingWrites||writing)return;
-    if(valid(d)&&(d.gid!==S.gid||d.seq>S.seq)){S=clone(d);renderRemote()}
-  },()=>{clearTimeout(tm);loaded=true;status('Collegamento perso: ricarica la pagina','alert-triangle')});
+  $('rMine').onchange=()=>{if(canEdit()){S.mine=Number($('rMine').value)||11;commit()}};
+  $('rShuffle').onclick=()=>{if(!canEdit())return;const vs=NUMS.map(n=>V[n]);for(let i=vs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vs[i],vs[j]]=[vs[j],vs[i]]}const o={};NUMS.forEach((n,i)=>o[n]=vs[i]);S.vals=o;bad.clear();commit()};
+  $('rDefault').onclick=()=>{if(!canEdit())return;S.vals=null;bad.clear();commit()};
+  $('rKick').onclick=async()=>{const b=$('rKick');
+    if(!armKickR){armKickR=true;b.textContent='Tocca ancora per scollegare';setTimeout(()=>{armKickR=false;b.innerHTML='<i class="ti ti-plug-x" aria-hidden="true"></i> Scollega la TV'},4000);return}
+    armKickR=false;
+    try{const r=await jpost('/release',{role:'tv',token:TK.remote});b.textContent=r.ok?'TV scollegata':'Non riuscito'}catch(e){b.textContent='Non riuscito'}
+    setTimeout(()=>{b.innerHTML='<i class="ti ti-plug-x" aria-hidden="true"></i> Scollega la TV'},3000)};
+  $('rRetry').onclick=connectRemote;
+  connectRemote();
 }
 
 route();
