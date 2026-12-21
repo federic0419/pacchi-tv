@@ -56,11 +56,12 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 
 <style>
 #tv{position:fixed;inset:0;overflow:hidden;background:#040a26}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--mont)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;will-change:transform;font-family:var(--mont)}
 #stage>*{position:absolute}
-.bg{left:0;top:0;width:1920px;height:1080px}
-.bulb{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:radial-gradient(circle,#fffef0 0 30%,#ffe27a 55%,rgba(255,190,40,0) 72%);animation:tw 1.4s infinite alternate}
-.bulb:nth-child(2n){animation-delay:.7s}
+.bg{left:0;top:0;width:1920px;height:1080px;background:#0f2670 url(bg.jpg) center/100% 100% no-repeat}
+.bulb{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:radial-gradient(circle,#fffef0 0 30%,#ffe27a 55%,rgba(255,190,40,0) 72%)}
+.bulbs{left:0;top:0;width:1920px;height:1080px;pointer-events:none;animation:tw 1.4s infinite alternate;will-change:opacity}
+.bulbs.b{animation-delay:.7s}
 @keyframes tw{from{opacity:1}to{opacity:.45}}
 .sign,.tab{border:9px solid transparent;background:linear-gradient(#b51d22,#76090d) padding-box,linear-gradient(180deg,#fff3b8,#e2ac3e 45%,#8f5c14 70%,#f7d777) border-box;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 40px rgba(255,190,60,.35)}
 .sign{left:680px;top:92px;width:560px;height:150px;border-radius:30px}
@@ -108,7 +109,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 .gift.mine i.rbv,.gift.mine i.rbh{background:linear-gradient(90deg,#c48a1f,#ffe9a3 45%,#e3ad3c 75%,#b87d17)}
 .gift.mine i.rbh{background:linear-gradient(180deg,#c48a1f,#ffe9a3 45%,#e3ad3c 75%,#b87d17)}
 .gift.mine .g-med{background:radial-gradient(circle at 40% 32%,#a466f2,#6a2fc4 60%,#4a1d92)}
-.gift.mine{filter:drop-shadow(0 0 .6em rgba(255,215,110,.75))}
+.gift.mine .g-body{box-shadow:inset 0 -.5em .8em rgba(40,0,80,.35),0 .45em .9em rgba(0,0,0,.5),0 0 1.4em rgba(255,215,110,.75)}
 .gift .arc{left:50%;top:1.2em;width:6.6em;height:2.8em;transform:translateX(-50%);z-index:4;overflow:visible}
 .gift .arc text{font:900 12px var(--mont);fill:#ffe08a;stroke:#4a2a00;stroke-width:3px;paint-order:stroke;letter-spacing:1px}
 .gift.bow .g-lid::before,.gift.bow .g-lid::after{content:"";position:absolute;top:-1.7em;width:2.8em;height:1.9em;border:.5em solid #f2c24c;border-radius:50%;box-shadow:inset 0 0 0 .1em #a8740f}
@@ -129,9 +130,9 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 .media span{white-space:nowrap;font-weight:800;font-size:23px;text-transform:uppercase;letter-spacing:.5px}
 .media b.sm{font-size:40px}
 .media b{white-space:nowrap;font-weight:900;font-size:50px;letter-spacing:-1px;filter:drop-shadow(0 3px 0 #3d2200)}
-.step{left:656px;top:976px;width:620px;height:74px;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);background:linear-gradient(180deg,#ffe9a6,#c48d2c 50%,#ffe08c)}
+.step{left:650px;top:976px;width:620px;height:74px;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);background:linear-gradient(180deg,#ffe9a6,#c48d2c 50%,#ffe08c)}
 .step>div{position:absolute;inset:4px;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);background:linear-gradient(180deg,#163d94,#0b2366);display:flex;align-items:center;justify-content:center}
-.step span{font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.step span{transition:opacity .18s;font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
 .who{left:1410px;top:962px;width:440px;height:96px;border-radius:14px;border:4px solid #8d5f16;background:linear-gradient(180deg,#fdf0bd,#e9be58 45%,#f7df92);box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 26px rgba(255,200,80,.45);display:flex;align-items:center;padding-left:28px;gap:12px;color:#2a1c5a}
 .who span{font-weight:800;font-size:21px;line-height:1.05;text-transform:uppercase;text-align:center}
 .who b{font-weight:900;font-size:60px;min-width:76px;text-align:center;color:#6b2fc4;letter-spacing:-2px}
@@ -152,14 +153,16 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 </style>
 
 <style>
-.fx{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,6,35,.8);opacity:0;pointer-events:none;transition:opacity .35s;font-family:var(--mont)}
+.fx{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;font-family:var(--mont);will-change:opacity}
+.fx .dim{position:absolute;inset:0;background:rgba(3,6,35,.8);transition:opacity .5s}
+.fx.back .dim,.fx.back .rays,.fx.back .lab,.fx.back .sub{opacity:0}
+.fx.back .rv{opacity:0;transform:translateY(-12vh) scale(.6)}
 .fx.on{opacity:1}
-.rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,225,77,.16) 0 6deg,transparent 6deg 18deg);opacity:0;transform:scale(.4);transition:opacity .4s,transform .8s}
+.rays{position:absolute;width:130vmax;height:130vmax;left:50%;top:50%;margin:-65vmax 0 0 -65vmax;will-change:transform,opacity;background:repeating-conic-gradient(rgba(255,225,77,.16) 0 6deg,transparent 6deg 18deg);opacity:0;transform:scale(.4);transition:opacity .4s,transform .8s}
 .fx.pop .rays{opacity:1;transform:scale(1);animation:spin 14s linear infinite}
 @keyframes spin{to{rotate:360deg}}
-.bb{position:relative;font-size:5.2vh;transform:scale(.2);transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.bb{position:relative;font-size:5.2vh;transition:transform .85s cubic-bezier(.22,.9,.28,1);will-change:transform}
 .bb{margin-top:18vh}
-.fx.in .bb{transform:scale(1)}
 .fx.shake .bb{animation:shake .7s}
 @keyframes shake{0%,100%{rotate:0deg}20%{rotate:-6deg}40%{rotate:6deg}60%{rotate:-4deg}80%{rotate:3deg}}
 .fx.pop .g-lid{transform:translate(-6em,-8em) rotate(-55deg);opacity:0}
@@ -177,8 +180,11 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 .stamp{position:absolute;font-weight:900;font-size:20vh;padding:0 6vh;border:1.6vh solid currentColor;border-radius:3vh;transform:rotate(-12deg) scale(2.5);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .fx.in .stamp{transform:rotate(-12deg) scale(1);opacity:1}
 .stamp.no{color:#ff4d55}.stamp.ok{color:var(--hl)}
-.ov{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(3,6,35,.84);opacity:0;pointer-events:none;transition:opacity .4s;font-family:var(--mont)}
+.ov{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(3,6,35,.84);opacity:0;pointer-events:none;transition:opacity .4s;font-family:var(--mont);will-change:opacity}
 .ov.on{opacity:1}
+.ov>*{opacity:0;transform:translateY(3vh) scale(.96);transition:transform .55s cubic-bezier(.2,.9,.3,1),opacity .4s}
+.ov.on>*{opacity:1;transform:none}
+.ov.on>*:nth-child(2){transition-delay:.08s}.ov.on>*:nth-child(3){transition-delay:.16s}.ov.on>*:nth-child(4){transition-delay:.24s}.ov.on>*:nth-child(5){transition-delay:.32s}
 .ov .ring{font-size:16vh;color:var(--hl);animation:ring 1.2s infinite}
 @keyframes ring{0%,50%,100%{rotate:0deg}10%,30%{rotate:-14deg}20%,40%{rotate:14deg}}
 .ov h2{font-size:7vh;margin:2vh 0;text-transform:uppercase}
@@ -200,7 +206,6 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <div class="tcol lo" id="tvLo"></div>
 <div class="panel"><div class="tgrid" id="tvGrid"></div></div>
 <div class="tcol hi" id="tvHi"></div>
-<div class="media"><span>Media in gioco:</span><b class="gold" id="tvAvg">—</b></div>
 <div class="step"><div><span id="tvStep">In attesa del telecomando</span></div></div>
 <div class="who"><span>Pacco del<br>concorrente:</span><b id="tvMineN">11</b><div class="wg" id="tvMine"></div></div>
 </div>
@@ -248,6 +253,17 @@ input.cap.bad{border-color:#ff6a70;background:#5a1016}
 .rnew{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .rnew label{font-size:14px;color:var(--soft)}
 .rnew select{background:var(--bg);border:1.5px solid var(--line);padding:0 12px;font-size:16px}
+.rsnd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;font-size:18px}
+.rsnd>p{margin:8px 0}
+.srow{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.srow b{font-size:15px}
+.srow small{display:block;color:var(--soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .acts button,.srow .acts label{min-height:42px;padding:0 14px;font-size:14px;border-radius:10px}
+.srow label.pick{display:inline-flex;align-items:center;cursor:pointer;background:var(--hl);color:#1b1600;font-weight:800}
+.srow label.pick:focus-within{outline:3px solid #fff;outline-offset:2px}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--hl)}
+.note{font-size:13px}
 #rLock[hidden],#rMainWrap[hidden]{display:none}
 #rLock{text-align:center;padding:40px 20px;display:grid;gap:14px;justify-items:center}
 #rLock i{font-size:56px;color:var(--hl)}
@@ -261,6 +277,12 @@ input.cap.bad{border-color:#ff6a70;background:#5a1016}
 <div class="rpanel rhelp" id="rHelp" hidden><p style="margin:0">Scrivi il valore sotto ogni pacco (Invio passa al pacco dopo). I valori si bloccano quando apri il primo pacco.</p><div class="err" id="rValErr" aria-live="polite"></div><div class="acts"><button class="no" id="rShuffle">Mescola</button><button class="no" id="rDefault">Lista standard</button></div></div>
 <div class="rgrid" id="rGrid" aria-label="Pacchi"></div>
 <div class="rpanel rlog" id="rLog"></div>
+<details class="rpanel rsnd" id="rSnd"><summary>Suoni della TV</summary>
+<p>Per ogni momento puoi scegliere un file audio dal telefono (mp3, m4a, wav, fino a 8 MB). I file restano salvati su questo telefono e vengono mandati alla TV ogni volta che si collega. Dove non c'è un file, la TV usa il suono di riserva.</p>
+<label class="tog"><input type="checkbox" id="rMusic"> Musica di sottofondo durante la partita</label>
+<div id="rSndList"></div>
+<p class="note">Sulla TV va premuto “Attiva i suoni” una volta. Poi “Prova sulla TV” fa sentire il suono sulla TV.</p>
+</details>
 <div class="rpanel rnew"><label for="rMine">Pacco del concorrente</label><select id="rMine"></select><button class="no" id="rNew"><i class="ti ti-refresh" aria-hidden="true"></i> Nuova partita</button><button class="no" id="rKick"><i class="ti ti-plug-x" aria-hidden="true"></i> Scollega la TV</button></div>
 </div>
 </section>
@@ -302,7 +324,7 @@ async function claim(role){
   const j=await r.json();TK[role]=j.token;try{localStorage.setItem('pacchi-'+role,j.token)}catch(e){}
   return j.token;
 }
-function subscribe(role,next,lost){
+function subscribe(role,next,lost,extra){
   let es=null,dead=false;
   const retry=()=>setTimeout(async()=>{if(dead)return;try{const t=await claim(role);if(t===null){dead=true;lost()}else open()}catch(x){retry()}},1500);
   const open=()=>{
@@ -310,6 +332,7 @@ function subscribe(role,next,lost){
     es=new EventSource('/events?role='+role+'&token='+encodeURIComponent(TK[role]));
     es.onmessage=e=>{try{next(JSON.parse(e.data))}catch(x){}};
     es.addEventListener('kicked',()=>{es.close();dead=true;lost()});
+    for(const k in (extra||{}))es.addEventListener(k,e=>{try{extra[k](JSON.parse(e.data))}catch(x){}});
     es.onerror=()=>{if(es.readyState===2)retry()};
   };
   open();
@@ -318,28 +341,58 @@ function subscribe(role,next,lost){
 
 /* ---------- suoni ---------- */
 const sfx=(()=>{
-  let ac=null,on=false,master=null,ringT=null,nb=null;
+  let ac=null,on=false,master=null,dry=null,ringT=null,nb=null,one=null,bgSrc=null,bgGain=null,ducked=false,wantBg=false,bgPrev=null;
+  const buf={},raw={};
   const now=()=>ac.currentTime;
-  function tone(f,t0,d,type,v,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.3,t0+.012);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+.05)}
+  function build(){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+    dry=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;dry.connect(lp);lp.connect(master);
+    const cv=ac.createConvolver(),len=Math.round(ac.sampleRate*1.6),ir=ac.createBuffer(2,len,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+    cv.buffer=ir;const wet=ac.createGain();wet.gain.value=.3;lp.connect(cv);cv.connect(wet);wet.connect(master);
+    for(const k in raw)decode(k);
+  }
+  function decode(k){const r=raw[k];if(!r||!ac)return;ac.decodeAudioData(r.slice(0)).then(b=>{if(raw[k]===r){buf[k]=b;if(k==='bg')syncBg()}}).catch(()=>{})}
+  function tone(f,t0,d,type,v,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.2,t0+.015);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(dry);o.start(t0);o.stop(t0+d+.05)}
+  function bell(f,t0,v){tone(f,t0,1.2,'sine',v);tone(f*2.01,t0,.6,'sine',v*.35);tone(f*3.02,t0,.3,'sine',v*.15)}
   function noise(t0,d,v,fc,fc2){if(!nb){nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
-    const n=ac.createBufferSource();n.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(fc,t0);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,t0+d);
-    const g=ac.createGain();g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);n.connect(f);f.connect(g);g.connect(master);n.start(t0);n.stop(t0+d+.05)}
+    const n=ac.createBufferSource();n.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(fc,t0);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,t0+d);
+    const g=ac.createGain();g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);n.connect(f);f.connect(g);g.connect(dry);n.start(t0);n.stop(t0+d+.05)}
+  function stopOne(fade){if(!one)return;const o=one;one=null;try{const t=now();o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+fade);o.src.stop(t+fade+.05)}catch(e){}}
+  function playBuf(k,maxSec){stopOne(.25);const src=ac.createBufferSource(),g=ac.createGain();src.buffer=buf[k];src.connect(g);g.connect(master);src.start();const o={src,g,k};one=o;src.onended=()=>{if(one===o)one=null};if(maxSec)setTimeout(()=>{if(one===o)stopOne(.6)},maxSec*1000)}
+  function bgLevel(){return ducked?.07:.32}
+  function syncBg(){
+    if(!ac)return;const should=on&&wantBg&&!!buf.bg;
+    if(should&&!bgSrc){bgSrc=ac.createBufferSource();bgSrc.buffer=buf.bg;bgSrc.loop=true;bgGain=ac.createGain();bgGain.gain.value=0;bgSrc.connect(bgGain);bgGain.connect(master);bgSrc.start();bgGain.gain.linearRampToValueAtTime(bgLevel(),now()+1.2)}
+    else if(!should&&bgSrc){const s=bgSrc,g=bgGain;bgSrc=null;bgGain=null;const t=now();g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.8);s.stop(t+.9)}
+  }
+  const has=k=>on&&!!buf[k];
   const S={
-    init(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination)}ac.resume();on=true}catch(e){on=false}return on},
+    init(){try{if(!ac)build();ac.resume();on=true;syncBg()}catch(e){on=false}return on},
     get on(){return on},
-    off(){on=false;S.stopRing()},
-    whoosh(){if(!on)return;noise(now(),.45,.35,250,3500)},
-    roll(d){if(!on)return;const t=now(),k=Math.round(d*30);for(let i=0;i<k;i++)noise(t+i/30,.07,.06+.3*i/k,1600);tone(70,t+d-.05,.25,'sine',.35)},
-    reveal(r){if(!on)return;const t=now();
-      if(r>=17){tone(55,t,1.6,'sawtooth',.22);tone(82,t,1.6,'square',.1);[392,370,349].forEach((f,i)=>tone(f,t+.2+i*.32,.3,'triangle',.3));tone(330,t+1.16,1,'triangle',.3,247)}
-      else if(r>=10){[466,440,415].forEach((f,i)=>tone(f,t+i*.22,i===2?.7:.22,'triangle',.28));tone(98,t,.5,'sine',.3)}
-      else{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.08,.4,'sine',.25));tone(1568,t+.34,.8,'sine',.12);tone(2093,t+.42,.6,'sine',.06)}},
-    ring(){if(!on||ringT)return;let k=0;const r=()=>{if(!on){ringT=null;return}const t=now();for(let i=0;i<18;i++){tone(440,t+i*.055,.05,'sine',.12);tone(480,t+i*.055,.05,'sine',.12)}k++;ringT=k<3?setTimeout(r,2300):null};r()},
-    stopRing(){clearTimeout(ringT);ringT=null},
-    no(){if(!on)return;const t=now();tone(104,t,.8,'sawtooth',.28);tone(110,t,.8,'square',.14)},
-    yes(){if(!on)return;const t=now();[523,659,784].forEach((f,i)=>tone(f,t+i*.12,.45,'triangle',.25));[523,659,784,1047].forEach(f=>tone(f,t+.38,1.2,'triangle',.13))},
-    swap(){if(!on)return;const t=now();noise(t,.6,.3,3000,300);tone(330,t,.5,'triangle',.2,660)},
-    fanfare(){if(!on)return;const t=now();tone(55,t,1.6,'sine',.45);[392,523,659,784].forEach((f,i)=>tone(f,t+i*.13,.35,'square',.08));[523,659,784,1047].forEach(f=>tone(f,t+.55,1.8,'triangle',.13))}
+    off(){S.stopRing();stopOne(.2);on=false;syncBg()},
+    load(k,ab){raw[k]=ab;delete buf[k];if(k==='bg'&&bgSrc){wantBg=!wantBg;syncBg();wantBg=!wantBg}decode(k)},
+    drop(k){delete raw[k];delete buf[k];if(k==='bg')syncBg();if(one&&one.k===k)stopOne(.3)},
+    music(x){wantBg=!!x;syncBg()},
+    duck(x){x=!!x;if(ducked===x)return;ducked=x;if(bgGain){const t=now();bgGain.gain.cancelScheduledValues(t);bgGain.gain.setValueAtTime(bgGain.gain.value,t);bgGain.gain.linearRampToValueAtTime(bgLevel(),t+.6)}},
+    suspense(d){if(!on)return;if(has('roll'))return playBuf('roll');const t=now();noise(t,.5,.22,300,2600);const k=Math.round(d*26);for(let i=0;i<k;i++)noise(t+.25+i/26,.08,.03+.16*(i/k),1500);tone(65,t+.25+d,.5,'sine',.3)},
+    reveal(r){if(!on)return;const k=r>=17?'top':r>=10?'hi':'lo';
+      if(has(k))return playBuf(k);if(k==='top'&&has('hi'))return playBuf('hi');
+      stopOne(.3);const t=now();
+      if(k==='lo'){[784,988,1175,1568].forEach((f,i)=>bell(f,t+i*.09,.16))}
+      else if(k==='hi'){tone(392,t,.45,'triangle',.18);tone(311,t+.28,.9,'triangle',.18,294);tone(98,t,.6,'sine',.25)}
+      else{tone(55,t,1.8,'sine',.4);tone(82,t,1.4,'sine',.2);[392,370,349].forEach((f,i)=>tone(f,t+.25+i*.3,.32,'triangle',.18));tone(330,t+1.15,1.2,'triangle',.2,233)}},
+    ring(){if(!on)return;if(has('ring')){if(!one||one.k!=='ring')playBuf('ring');return}
+      if(ringT)return;let n=0;const r=()=>{if(!on){ringT=null;return}const t=now();for(let i=0;i<16;i++){tone(440,t+i*.06,.055,'sine',.08);tone(480,t+i*.06,.055,'sine',.08)}n++;ringT=n<3?setTimeout(r,2400):null};r()},
+    stopRing(){clearTimeout(ringT);ringT=null;if(one&&one.k==='ring')stopOne(.5)},
+    no(){if(!on)return;if(has('no'))return playBuf('no');stopOne(.2);const t=now();tone(196,t,.35,'triangle',.22,185);tone(147,t+.3,.7,'triangle',.22,131)},
+    yes(){if(!on)return;if(has('yes'))return playBuf('yes');stopOne(.2);const t=now();[523,659,784].forEach((f,i)=>bell(f,t+i*.11,.14));[523,659,784,1047].forEach(f=>tone(f,t+.36,1.4,'triangle',.08))},
+    swap(){if(!on)return;if(has('swap'))return playBuf('swap');stopOne(.2);const t=now();noise(t,.55,.18,2600,400);bell(660,t+.25,.12);bell(880,t+.38,.12)},
+    final(){if(!on)return;if(has('final'))return playBuf('final');stopOne(.2);const t=now();tone(55,t,1.6,'sine',.35);[392,523,659,784].forEach((f,i)=>bell(f,t+i*.12,.12));[523,659,784,1047].forEach(f=>tone(f,t+.5,2,'triangle',.07))},
+    test(k){if(!on)return;
+      if(k==='bg'){if(has('bg'))playBuf('bg',8);return}
+      ({roll:()=>S.suspense(1.5),lo:()=>S.reveal(0),hi:()=>S.reveal(12),top:()=>S.reveal(18),ring:()=>{S.ring();setTimeout(S.stopRing,6000)},no:S.no,yes:S.yes,swap:S.swap,final:S.final}[k]||(()=>{}))()}
   };
   return S;
 })();
@@ -363,29 +416,36 @@ function gift(n,cls){
 }
 function giftOpen(n){const t=eur(V[n]);return `<div class="gift open"><div class="g-lid"></div><div class="g-body"><div class="g-in"><b class="${t.length>9?'sm':''}">${t}</b><em>${n}</em></div></div></div>`}
 let T=null,target=null,Q=[],busy=false,qs=null,tvInit=false;
-function setStep(t){const e=$('tvStep');e.textContent=t;e.style.fontSize=t.length>26?'24px':t.length>21?'27px':''}
+let stepT=null;
+function setStep(t){const e=$('tvStep');if(e.dataset.t===t)return;e.dataset.t=t;clearTimeout(stepT);e.style.opacity=0;stepT=setTimeout(()=>{e.textContent=t;e.style.fontSize=t.length>26?'24px':t.length>21?'27px':'';e.style.opacity=1},180)}
 function fit(){const st=$('stage'),k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`}
 function renderTV(){
   const s=T,end=s.phase==='end';
   setVals(s);
   const gone=new Set(s.opened);
   if(end)NUMS.forEach(n=>{if(n!==s.mine)gone.add(n)});
-  const row=n=>{const t=eur(V[n]);return `<div class="tv-v${t.length>11?' xs':t.length>9?' sm':''}${gone.has(n)?' gone':''}" data-n="${n}">${t}</div>`};
-  $('tvLo').innerHTML=ORDER.slice(0,10).map(row).join('');
-  $('tvHi').innerHTML=ORDER.slice(10).map(row).join('');
-  $('tvGrid').innerHTML=NUMS.map(n=>{
-    const isMine=n===s.mine,open=s.opened.includes(n)||(end&&!isMine);
-    return `<div data-n="${n}">${isMine?gift(n,'mine'):open?giftOpen(n):gift(n,'')}</div>`;
-  }).join('');
-  $('tvMineN').textContent=s.mine;
-  $('tvMine').innerHTML=gift(s.mine,'mine bow nomed nolab');
-  {const t=eur(ev(s));$('tvAvg').textContent=t;$('tvAvg').classList.toggle('sm',t.length>9)}
+  const lo=$('tvLo'),hi=$('tvHi'),ok=ORDER.map(n=>n+':'+V[n]).join(',');
+  if(lo.dataset.k!==ok){
+    lo.dataset.k=ok;
+    const row=n=>{const t=eur(V[n]);return `<div class="tv-v${t.length>11?' xs':t.length>9?' sm':''}" data-n="${n}">${t}</div>`};
+    lo.innerHTML=ORDER.slice(0,10).map(row).join('');hi.innerHTML=ORDER.slice(10).map(row).join('');
+  }
+  document.querySelectorAll('.tcol .tv-v').forEach(r=>{if(!r.classList.contains('hit'))r.classList.toggle('gone',gone.has(+r.dataset.n))});
+  const g=$('tvGrid');
+  if(!g.children.length)g.innerHTML=NUMS.map(n=>`<div data-n="${n}"></div>`).join('');
+  NUMS.forEach(n=>{
+    const c=g.children[n-1],isMine=n===s.mine,open=s.opened.includes(n)||(end&&(!isMine||s.revealed));
+    const k=open?'o'+V[n]:isMine?'m':'c';
+    if(c.dataset.k!==k){c.dataset.k=k;c.innerHTML=open?giftOpen(n):isMine?gift(n,'mine'):gift(n,'')}
+  });
+  const w=$('tvMine');
+  if(w.dataset.k!==String(s.mine)){w.dataset.k=String(s.mine);$('tvMineN').textContent=s.mine;w.innerHTML=gift(s.mine,'mine bow nomed nolab')}
   setStep(s.idle?'In attesa del telecomando':s.phase==='open'?(s.opened.length===0&&s.round===0?'Scegli il primo pacco':`Giro ${s.round+1}: da aprire ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}`):s.phase==='end'?'Partita finita':'Il banco è al telefono');
   renderOverlay();
 }
 function renderOverlay(){
   const s=T,o=$('ov');
-  if(busy){o.classList.remove('on');sfx.stopRing();return}
+  if(busy){o.classList.remove('on');sfx.stopRing();sfx.duck(true);return}
   let h='';
   if(s.phase==='offer'&&s.offer?.kind==='soldi'){
     h=`<i class="ti ti-phone-call ring" aria-hidden="true"></i><h2>Il banco offre</h2><div class="amt gold" data-count="${Number(s.offer.amt)}">0 €</div><p>Accetti o rifiuti?</p>`;
@@ -407,11 +467,12 @@ function renderOverlay(){
   }
   const key=s.phase+'|'+(s.offer?JSON.stringify(s.offer):'')+'|'+s.mine+'|'+s.deal+'|'+s.gid;
   if(o.dataset.key!==key){
-    o.dataset.key=key;o.innerHTML=h;
+    o.dataset.key=key;o.classList.remove('on');void o.offsetWidth;o.innerHTML=h;
     if(s.phase==='offer'||s.phase==='final')sfx.ring();else sfx.stopRing();
     const c=o.querySelector('[data-count]');if(c)countUp(c,Number(c.dataset.count));
   }
   o.classList.toggle('on',!!h);
+  sfx.duck(!!h);
 }
 function countUp(el,to){
   if(RM){el.textContent=eur(to);return}
@@ -419,56 +480,82 @@ function countUp(el,to){
   const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;el.textContent=eur(k<1?nice(to*e):to);if(k<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
+function flyTo(el,cell){const r=cell.getBoundingClientRect(),b=el.getBoundingClientRect();if(!r.width||!b.width)return'';const k=r.width/b.width;return `translate(${r.left+r.width/2-(b.left+b.width/2)}px,${r.top+r.height/2-(b.top+b.height/2)}px) scale(${k})`}
+function hideFx(){const fx=$('fx');fx.style.transition='none';fx.className='fx';fx.innerHTML='';void fx.offsetWidth;fx.style.transition=''}
+async function lift(n){
+  const fx=$('fx'),bb=fx.querySelector('.bb'),cell=$('tvGrid').children[n-1];
+  if(!RM&&cell){bb.style.transition='none';bb.style.transform=flyTo(bb,cell);void bb.offsetWidth;cell.style.visibility='hidden';bb.style.transition=''}
+  fx.classList.add('on');await wait(30);
+  bb.style.transform='';fx.classList.add('in');
+  return {bb,cell};
+}
+async function land(bb,cell,inner){
+  const fx=$('fx');
+  bb.innerHTML=inner;
+  fx.classList.add('back');
+  if(!RM&&cell){bb.style.transition='transform .65s cubic-bezier(.55,0,.25,1)';bb.style.transform=flyTo(bb,cell)}
+  await wait(RM?200:680);
+}
 async function playOpen(n){
   const v=V[n],fx=$('fx');
   setStep('Si apre il pacco '+n);
   fx.className='fx';
-  fx.innerHTML=`<div class="rays"></div><div class="lab">Pacco numero ${n}</div><div class="bb">${gift(n,'')}</div><div class="rv t-${tier(n)}">${eur(v)}</div><div class="sub ${tier(n)}">${RANK[n]>=17?'Esce un premio alto!':RANK[n]>=10?'Via un valore rosso':'Un valore blu in meno'}</div>`;
-  await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');sfx.whoosh();
-  await wait(RM?300:700);fx.classList.add('shake');sfx.roll(.75);
-  await wait(RM?100:750);fx.classList.add('pop');sfx.reveal(RANK[n]);
-  await wait(RM?1200:2300);
-  T.opened.push(n);T.toOpen=Math.max(0,(T.toOpen||0)-1);
-  fx.classList.remove('on');
+  fx.innerHTML=`<div class="dim"></div><div class="rays"></div><div class="lab">Pacco numero ${n}</div><div class="bb">${gift(n,'')}</div><div class="rv t-${tier(n)}">${eur(v)}</div><div class="sub ${tier(n)}">${RANK[n]>=17?'Esce un premio alto!':RANK[n]>=10?'Via un valore rosso':'Un valore blu in meno'}</div>`;
+  const {bb,cell}=await lift(n);
+  sfx.suspense(1.5);
+  await wait(RM?300:950);fx.classList.add('shake');
+  await wait(RM?100:780);fx.classList.add('pop');sfx.reveal(RANK[n]);
+  await wait(RM?1200:2200);
+  const row=document.querySelector(`.tv-v[data-n="${n}"]`);
+  await land(bb,cell,giftOpen(n));
+  T.opened.push(n);
+  {const left=(target&&target.phase==='open'&&target.gid===T.gid?target.toOpen:0)+Q.filter(e=>e.k==='open').length;T.toOpen=left;if(!left&&T.phase==='open')T.phase='wait'}
+  if(row)row.classList.add('hit');
   renderTV();
-  const r2=document.querySelector(`.tv-v[data-n="${n}"]`);
-  if(r2){r2.classList.remove('gone');r2.classList.add('hit');await wait(RM?100:900);r2.classList.remove('hit');r2.classList.add('gone')}
-  await wait(250);
+  if(cell)cell.style.visibility='';
+  hideFx();
+  if(row){await wait(RM?100:800);row.classList.remove('hit');row.classList.add('gone')}
+  await wait(120);
 }
 async function playStamp(o){
   const fx=$('fx'),ok=o.status==='accettata';
-  if(o.kind==='cambiofinale'){fx.innerHTML=`<div class="stamp ok">CAMBIO</div>`}
-  else fx.innerHTML=`<div class="stamp ${ok?'ok':'no'}">${ok?(o.kind==='cambio'?'CAMBIO':'ACCETTA'):'NO'}</div>`;
+  const word=o.kind==='cambiofinale'?'CAMBIO':ok?(o.kind==='cambio'?'CAMBIO':'ACCETTA'):'NO';
+  fx.innerHTML=`<div class="dim"></div><div class="stamp ${ok||o.kind==='cambiofinale'?'ok':'no'}">${word}</div>`;
   fx.className='fx';await wait(30);fx.classList.add('on');await wait(40);fx.classList.add('in');
   if(ok||o.kind==='cambiofinale'){o.kind==='soldi'?sfx.yes():sfx.swap()}else sfx.no();
-  await wait(RM?900:1500);fx.classList.remove('on');await wait(400);
+  await wait(RM?900:1400);fx.classList.remove('on');await wait(380);hideFx();
 }
 async function playReveal(s){
   const n=s.mine,v=V[n],fx=$('fx');
   fx.className='fx';
-  fx.innerHTML=`<div class="rays"></div><div class="lab">Il pacco del concorrente</div><div class="bb">${gift(n,'mine nolab')}</div><div class="rv t-${tier(n)}">${eur(v)}</div>`;
-  await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');sfx.whoosh();
-  await wait(RM?300:1200);fx.classList.add('shake');sfx.roll(.95);
-  await wait(RM?100:900);fx.classList.add('pop');sfx.fanfare();
-  await wait(RM?1500:3000);fx.classList.remove('on');await wait(400);
+  fx.innerHTML=`<div class="dim"></div><div class="rays"></div><div class="lab">Il pacco del concorrente</div><div class="bb">${gift(n,'mine nolab')}</div><div class="rv t-${tier(n)}">${eur(v)}</div>`;
+  const {bb,cell}=await lift(n);
+  sfx.suspense(2);
+  await wait(RM?300:1500);fx.classList.add('shake');
+  await wait(RM?100:800);fx.classList.add('pop');sfx.final();
+  await wait(RM?1500:3000);
+  await land(bb,cell,giftOpen(n));
+  T.revealed=true;renderTV();
+  if(cell)cell.style.visibility='';
+  hideFx();
 }
 async function run(){
-  if(busy)return;busy=true;renderOverlay();
+  if(busy)return;busy=true;sfx.duck(true);renderOverlay();
   while(Q.length){
     const e=Q.shift();
     try{
       if(e.k==='open')await playOpen(e.n);
       else if(e.k==='stamp'){await playStamp(e.o);T.offers.push(e.o)}
       else if(e.k==='reveal'){T.mine=e.s.mine;renderTV();await playReveal(e.s)}
-    }catch(err){}
+    }catch(err){hideFx();document.querySelectorAll('#tvGrid>div').forEach(c=>c.style.visibility='')}
   }
-  busy=false;T=clone(target);renderTV();
+  busy=false;const rv=T.revealed;T=clone(target);if(T.phase==='end'&&rv)T.revealed=true;renderTV();
 }
 function onTVData(d){
   if(!valid(d)){d={...fresh(11),gid:0,idle:true}}
   target=d;
   if(!tvInit){
-    tvInit=true;Q=[];T=clone(d);qs={opened:new Set(d.opened),offers:d.offers.length,end:d.phase==='end'};
+    tvInit=true;Q=[];T=clone(d);if(T.phase==='end')T.revealed=true;qs={opened:new Set(d.opened),offers:d.offers.length,end:d.phase==='end'};
     if(!busy)renderTV();return;
   }
   if(T.gid!==d.gid||d.opened.length<qs.opened.size){
@@ -482,13 +569,22 @@ function onTVData(d){
   if(Q.length)run();else if(!busy){T=clone(d);renderTV()}
 }
 let unsubTV=null,armKickTV=false;
+const tvSnd={};
+function onTVSounds(d){
+  const files=(d&&d.files)||{};
+  for(const k in files){const ver=files[k].ver;if(tvSnd[k]===ver)continue;tvSnd[k]=ver;
+    fetch('/sound?key='+encodeURIComponent(k)+'&role=tv&token='+encodeURIComponent(TK.tv)).then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(ab&&tvSnd[k]===ver)sfx.load(k,ab)}).catch(()=>{delete tvSnd[k]})}
+  for(const k in tvSnd)if(!files[k]){delete tvSnd[k];sfx.drop(k)}
+  sfx.music(!!(d&&d.music));
+}
+function onTVCmd(c){if(c&&c.type==='test'){if(!sfx.on){const b=$('sndBtn');b.classList.remove('off');void b.offsetWidth;b.classList.add('off')}else sfx.test(String(c.key))}}
 async function connectTV(){
   $('tvLock').hidden=true;
   let t;
   try{t=await claim('tv')}catch(e){$('tvStep').textContent='Server non raggiungibile, riprovo…';setTimeout(connectTV,4000);return}
   if(t===null){$('tvLock').hidden=false;return}
   tvInit=false;
-  unsubTV=subscribe('tv',onTVData,()=>{$('tvLock').hidden=false});
+  unsubTV=subscribe('tv',onTVData,()=>{$('tvLock').hidden=false},{sounds:onTVSounds,cmd:onTVCmd});
 }
 function startTV(){
   fit();addEventListener('resize',fit);
@@ -606,7 +702,7 @@ function renderRemote(){
   renderGrid();
   const P=$('rPanel');let h;
   if(s.phase==='open'&&s.opened.length===0)h=`<h2>Prima di iniziare</h2><p>Controlla i valori sotto i pacchi e il pacco del concorrente (ora il ${s.mine}, ${eur(mv)}). Poi tocca il primo pacco da aprire.</p>`;
-  else if(s.phase==='open')h=`<h2>Apri ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}</h2><p>Giro ${s.round+1}. Il concorrente ha il ${s.mine} (${eur(mv)}). Media in gioco ${eur(ev(s))}.</p>`;
+  else if(s.phase==='open')h=`<h2>Apri ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}</h2><p>Giro ${s.round+1}. Il concorrente ha il ${s.mine} (${eur(mv)}).</p>`;
   else if(s.phase==='offer'&&s.offer.kind==='soldi')h=`<h2>Il banco offre</h2><div class="ramt">${eur(s.offer.amt)}</div><div class="acts"><button class="yes" data-a="acc">Accetta</button><button class="no" data-a="rif">Rifiuta</button></div>`;
   else if(s.phase==='offer')h=`<h2>Il banco propone il cambio</h2><p>Il concorrente scambia il ${s.mine} con un altro pacco chiuso?</p><div class="acts"><button class="yes" data-a="acc">Accetta il cambio</button><button class="no" data-a="rif">Tiene il ${s.mine}</button></div>`;
   else if(s.phase==='swap')h=`<h2>Scegli il nuovo pacco</h2><p>Tocca il pacco che il concorrente prende al posto del ${s.mine}.</p>`;
@@ -617,6 +713,50 @@ function renderRemote(){
   $('rMine').value=String(s.mine);
 }
 function newGame(){S=fresh(Number($('rMine').value)||11,S.vals);S.seq=1;renderRemote();save()}
+const SLOTS=[['roll','Suspense mentre si apre un pacco'],['lo','Esce un valore blu'],['hi','Esce un valore rosso'],['top','Esce uno dei 3 premi più alti'],['ring','Telefonata del banco'],['no','Offerta rifiutata'],['yes','Offerta accettata'],['swap','Cambio del pacco'],['final','Apertura del pacco del concorrente'],['bg','Musica di sottofondo (va in loop)']];
+const idb=(()=>{let dbp=null;
+  const open=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('pacchi-suoni',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const tx=async(mode,fn)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)})};
+  return{get:k=>tx('readonly',st=>st.get(k)),put:(k,v)=>tx('readwrite',st=>st.put(v,k)),del:k=>tx('readwrite',st=>st.delete(k)),keys:()=>tx('readonly',st=>st.getAllKeys())};
+})();
+let srvS={files:{},music:false},srvReady=false;const localS={},upl={},failed={};
+function sndName(k){const el=$('sn-'+k);if(!el)return;const f=srvS.files[k],l=localS[k];
+  el.textContent=upl[k]?'Invio alla TV…':failed[k]&&l&&failed[k]===l.name?l.name+': invio non riuscito':f?f.name:l?l.name+' (non ancora sulla TV)':'Suono di riserva'}
+async function upload(k){
+  const it=localS[k];if(!it||upl[k]||!TK.remote)return;
+  upl[k]=1;delete failed[k];sndName(k);
+  try{const r=await fetch('/sound?key='+k+'&name='+encodeURIComponent(it.name),{method:'POST',headers:{'x-token':TK.remote,'content-type':it.type||'application/octet-stream'},body:it.blob});
+    if(!r.ok)failed[k]=it.name}
+  catch(e){failed[k]=it.name}
+  upl[k]=0;sndName(k);
+}
+function onRemoteSounds(d){
+  srvS={files:(d&&d.files)||{},music:!!(d&&d.music)};srvReady=true;$('rMusic').checked=srvS.music;
+  for(const k in localS){const f=srvS.files[k];if((!f||f.name!==localS[k].name)&&failed[k]!==localS[k].name)upload(k)}
+  SLOTS.forEach(([k])=>sndName(k));
+}
+function buildSnd(){
+  $('rSndList').innerHTML=SLOTS.map(([k,l])=>`<div class="srow"><div><b>${l}</b><small id="sn-${k}">Suono di riserva</small></div><div class="acts"><label class="pick">Scegli file<input type="file" accept="audio/*" data-k="${k}" hidden></label><button class="no" data-t="${k}">Prova sulla TV</button><button class="no" data-x="${k}">Togli</button></div></div>`).join('');
+  $('rSndList').addEventListener('change',async e=>{
+    const i=e.target,k=i.dataset&&i.dataset.k,f=i.files&&i.files[0];if(!k||!f)return;i.value='';
+    if(f.size>8*1024*1024){$('sn-'+k).textContent='File troppo grande: massimo 8 MB';return}
+    localS[k]={name:f.name.slice(0,120),type:f.type,blob:f};
+    try{await idb.put(k,localS[k])}catch(x){}
+    upload(k);
+  });
+  $('rSndList').addEventListener('click',async e=>{
+    const t=e.target.closest('button');if(!t||!TK.remote)return;
+    if(t.dataset.t){jpost('/cmd',{type:'test',key:t.dataset.t},{'x-token':TK.remote}).catch(()=>{})}
+    else if(t.dataset.x){const k=t.dataset.x;delete localS[k];delete failed[k];try{await idb.del(k)}catch(x){}
+      fetch('/sound/remove?key='+k,{method:'POST',headers:{'x-token':TK.remote}}).catch(()=>{});sndName(k)}
+  });
+  $('rMusic').onchange=()=>{if(TK.remote)jpost('/cmd',{type:'music',on:$('rMusic').checked},{'x-token':TK.remote}).catch(()=>{})};
+}
+async function loadLocalSnd(){
+  try{const ks=await idb.keys();for(const k of ks){const v=await idb.get(k);if(v&&v.blob)localS[k]=v}}catch(e){}
+  SLOTS.forEach(([k])=>sndName(k));
+  if(srvReady)for(const k in localS){const f=srvS.files[k];if(!f||f.name!==localS[k].name)upload(k)}
+}
 let armKickR=false;
 async function connectRemote(){
   $('rLock').hidden=true;$('rMainWrap').hidden=false;status('Collegamento…','loader-2');
@@ -628,7 +768,7 @@ async function connectRemote(){
     if(first){first=false;loaded=true;S=valid(d)?clone(d):fresh(11);status(valid(d)?'Collegato: partita in corso':'Collegato','device-tv');renderRemote();return}
     if(writing)return;
     if(valid(d)&&(d.gid!==S.gid||d.seq>S.seq)){S=clone(d);renderRemote()}
-  },lostRemote);
+  },lostRemote,{sounds:onRemoteSounds});
 }
 function startRemote(){
   $('rMine').innerHTML=NUMS.map(n=>`<option value="${n}">${n}</option>`).join('');
@@ -645,7 +785,8 @@ function startRemote(){
     try{const r=await jpost('/release',{role:'tv',token:TK.remote});b.textContent=r.ok?'TV scollegata':'Non riuscito'}catch(e){b.textContent='Non riuscito'}
     setTimeout(()=>{b.innerHTML='<i class="ti ti-plug-x" aria-hidden="true"></i> Scollega la TV'},3000)};
   $('rRetry').onclick=connectRemote;
-  connectRemote();
+  buildSnd();
+  connectRemote().then(loadLocalSnd);
 }
 
 route();

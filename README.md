@@ -9,7 +9,10 @@ Grafica TV a pacchi comandata dal telefono.
   Un posto si libera anche da solo dopo 20 minuti senza collegamento
   (variabile `IDLE_MINUTES`).
 
-La pagina `public/index.html` si genera con `python3 tools/build.py`
+Suoni: dal telecomando, sezione "Suoni della TV", si carica un file audio per ogni momento
+(massimo 8 MB l'uno). I file restano sul telefono e vengono rimandati alla TV a ogni collegamento.
+
+La pagina `public/index.html` (e lo sfondo `public/bg.jpg`) si genera con `python3 tools/build.py`
 da `tools/page.tpl.html`.
 
 La partita è tenuta in memoria dal server: se il servizio si riavvia,

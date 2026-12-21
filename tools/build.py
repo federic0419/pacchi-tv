@@ -105,11 +105,28 @@ def bulbs():
     y = tt + 26
     while y <= 92:
         out.append((tl, y)); out.append((tl + tw, y)); y += 27
-    return "\n".join(f'<i class="bulb" style="left:{x:.0f}px;top:{y:.0f}px"></i>' for x, y in out)
+    a = "".join(f'<i class="bulb" style="left:{x:.0f}px;top:{y:.0f}px"></i>' for i, (x, y) in enumerate(out) if i % 2 == 0)
+    b = "".join(f'<i class="bulb" style="left:{x:.0f}px;top:{y:.0f}px"></i>' for i, (x, y) in enumerate(out) if i % 2 == 1)
+    return f'<div class="bulbs a">{a}</div><div class="bulbs b">{b}</div>'
 
 
 tpl = open(os.path.join(HERE, "page.tpl.html"), encoding="utf-8").read()
-html = tpl.replace("{{BG}}", background()).replace("{{BULBS}}", bulbs())
+html = tpl.replace("{{BG}}", '<div class="bg"></div>').replace("{{BULBS}}", bulbs())
+
+
+def render_bg(path):
+    """Draws the studio once into a JPEG, so the TV only has to show a picture."""
+    from playwright.sync_api import sync_playwright
+    page_html = '<!DOCTYPE html><html><body style="margin:0">' + background().replace('class="bg"', 'width="1920" height="1080"') + '</body></html>'
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1920, "height": 1080})
+        pg.set_content(page_html)
+        pg.screenshot(path=path, type="jpeg", quality=86)
+        b.close()
+
+
+render_bg(os.path.join(ROOT, "public", "bg.jpg"))
 os.makedirs(os.path.join(ROOT, "public"), exist_ok=True)
 open(os.path.join(ROOT, "public", "index.html"), "w", encoding="utf-8").write(html)
 print("ok", len(html))
