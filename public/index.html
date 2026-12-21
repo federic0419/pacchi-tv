@@ -62,8 +62,10 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .tvtop .t{font-family:"Archivo Black",sans-serif;font-size:4.2vh}
 .minebox{display:flex;align-items:center;gap:1.6vw;font-size:2.6vh;font-weight:700;color:var(--soft)}
 .minebox .box{width:9vh;height:7vh;font-size:3.6vh;outline:.4vh solid var(--hl);outline-offset:.4vh}
-#fsBtn{position:absolute;right:1vw;bottom:1vh;background:rgba(0,0,0,.35);padding:0 14px;font-size:14px;z-index:5;opacity:.6}
-#fsBtn:hover{opacity:1}
+.tvctl{position:absolute;right:1vw;bottom:1.2vh;display:flex;gap:8px;z-index:20}
+.tvctl button{background:rgba(0,0,0,.35);padding:0 14px;font-size:14px;opacity:.7}
+.tvctl button:hover{opacity:1}
+#sndBtn.off{background:var(--hl);color:#1b1600;opacity:1;font-weight:700;animation:pulse 1s infinite alternate}
 .tvmain{position:absolute;top:13vh;bottom:12vh;left:2.5vw;right:2.5vw;display:grid;grid-template-columns:15vw minmax(0,1fr) 15vw;gap:2.5vw}
 .tcol{display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:.8vh}
 .tv-v{display:flex;align-items:center;justify-content:flex-end;padding:0 1.2vw;border-radius:.8vh;font-weight:700;font-size:2.7vh;font-variant-numeric:tabular-nums;transition:opacity .5s,transform .5s}
@@ -89,7 +91,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 <div class="tcol" id="tvHi"></div>
 </div>
 <div class="tvbot"><span>Media in gioco<b id="tvAvg">—</b></span><span id="tvStep">In attesa del telecomando</span></div>
-<button id="fsBtn"><i class="ti ti-maximize" aria-hidden="true"></i> Schermo intero</button>
+<div class="tvctl"><button id="sndBtn" class="off"><i class="ti ti-volume" aria-hidden="true"></i> Attiva i suoni</button><button id="fsBtn"><i class="ti ti-maximize" aria-hidden="true"></i> Schermo intero</button></div>
 
 <style>
 .fx{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,6,35,.78);opacity:0;pointer-events:none;transition:opacity .35s}
@@ -164,6 +166,11 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .rnew{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .rnew label{font-size:14px;color:var(--soft)}
 .rnew select{background:var(--bg);border:1.5px solid var(--line);padding:0 12px;font-size:16px}
+.rvals summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:18px}
+.rvals textarea{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 ui-monospace,Menlo,monospace;margin:6px 0 8px}
+.rvals .err.ok{color:var(--hl)}
+.rvals .err{color:#ff8a8f;font-size:14px;min-height:20px;margin-bottom:8px}
+.rvals .note{font-size:13px;margin:10px 0 0}
 </style>
 <section id="remote" class="view">
 <div class="rhead"><h1>Telecomando</h1><div id="rStatus"><i class="ti ti-loader-2" aria-hidden="true"></i> Collegamento…</div></div>
@@ -171,29 +178,37 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 <div class="rpanel" id="rPanel" aria-live="polite" aria-atomic="true"></div>
 <div class="rgrid" id="rGrid" aria-label="Pacchi"></div>
 <div class="rpanel rlog" id="rLog"></div>
+<details class="rpanel rvals" id="rVals"><summary>Valori dei pacchi</summary>
+<p>Incolla o scrivi una riga per pacco: numero e valore, per esempio <b>1 500</b> o <b>2 75k</b>. Vanno bene anche 20 valori di fila, nell'ordine dei pacchi.</p>
+<textarea id="rText" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Valori dei pacchi"></textarea>
+<div class="err" id="rErr" aria-live="polite" aria-atomic="true"></div>
+<div class="acts"><button class="yes" id="rApply">Usa questi valori</button><button class="no" id="rShuffle">Mescola</button><button class="no" id="rDefault">Lista standard</button></div>
+<p class="note">I valori nuovi partono con una nuova partita.</p></details>
 <div class="rpanel rnew"><label for="rMine">Pacco del concorrente</label><select id="rMine"></select><button class="no" id="rNew"><i class="ti ti-refresh" aria-hidden="true"></i> Nuova partita</button></div>
 </div>
 </section>
 
 <script>
 {
-const V={1:500,2:75000,3:50,4:30000,5:200000,6:10000,7:50000,8:5,9:10,10:5000,11:200,12:100,13:20000,14:100000,15:75,16:20,17:0,18:15000,19:300000,20:1};
-const NUMS=Object.keys(V).map(Number);
-const SORTED=Object.values(V).sort((a,b)=>a-b);
+const DEFAULT_V={1:500,2:75000,3:50,4:30000,5:200000,6:10000,7:50000,8:5,9:10,10:5000,11:200,12:100,13:20000,14:100000,15:75,16:20,17:0,18:15000,19:300000,20:1};
+const NUMS=Object.keys(DEFAULT_V).map(Number);
+let V={...DEFAULT_V},RANK={},ORDER=[];
+const validVals=o=>!!o&&typeof o==='object'&&NUMS.every(n=>Number.isFinite(Number(o[n]))&&Number(o[n])>=0&&Number(o[n])<1e9);
+function setVals(s){const src=s&&s.vals&&validVals(s.vals)?s.vals:DEFAULT_V;V={};NUMS.forEach(n=>V[n]=Math.round(Number(src[n])));ORDER=[...NUMS].sort((a,b)=>V[a]-V[b]||a-b);RANK={};ORDER.forEach((n,i)=>RANK[n]=i)}
+setVals(null);
 const F=[.15,.25,.35,.5,.65,.8];
 const CAMBIO_ROUND=2;
-const HI=5000;
 const eur=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
 const short=v=>v>=1000?(v/1000).toLocaleString('it-IT')+'k':String(v);
-const tier=v=>v>=HI?'hi':'lo';
+const tier=n=>RANK[n]>=10?'hi':'lo';
 const nice=x=>x<100?Math.round(x/5)*5:x<1000?Math.round(x/10)*10:x<10000?Math.round(x/100)*100:Math.round(x/1000)*1000;
 const $=id=>document.getElementById(id);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clone=o=>JSON.parse(JSON.stringify(o));
-const fresh=m=>({v:1,gid:Date.now(),seq:0,mine:m||11,opened:[],round:0,toOpen:3,phase:'open',offer:null,offers:[],deal:null});
+const fresh=(m,vals)=>({v:1,gid:Date.now(),seq:0,vals:vals||null,mine:m||11,opened:[],round:0,toOpen:3,phase:'open',offer:null,offers:[],deal:null});
 const PH=['open','offer','swap','final','end'];
-const valid=d=>d&&d.v===1&&Array.isArray(d.opened)&&Array.isArray(d.offers)&&NUMS.includes(d.mine)&&PH.includes(d.phase)&&d.opened.every(n=>NUMS.includes(n));
+const valid=d=>d&&d.v===1&&Array.isArray(d.opened)&&Array.isArray(d.offers)&&NUMS.includes(d.mine)&&PH.includes(d.phase)&&d.opened.every(n=>NUMS.includes(n))&&(d.vals==null||validVals(d.vals));
 const closedOthers=s=>NUMS.filter(n=>n!==s.mine&&!s.opened.includes(n));
 const ev=s=>{const r=NUMS.filter(n=>!s.opened.includes(n)).map(n=>V[n]);return r.reduce((a,b)=>a+b,0)/r.length};
 const offerText=o=>o.kind==='cambio'?(o.status==='accettata'?'Cambio accettato, ora il '+Number(o.to):'Cambio rifiutato'):o.kind==='cambiofinale'?'Cambio finale, ora il '+Number(o.to):eur(Number(o.amt))+(o.status==='accettata'?' accettata':' rifiutata');
@@ -204,6 +219,35 @@ const ref={
   onSnapshot:(next,err)=>{const es=new EventSource('/events');es.onmessage=e=>{try{next(snapOf(JSON.parse(e.data)))}catch(x){}};return()=>es.close()}
 };
 const dbReady=Promise.resolve(ref);
+
+/* ---------- suoni ---------- */
+const sfx=(()=>{
+  let ac=null,on=false,master=null,ringT=null;
+  const now=()=>ac.currentTime;
+  function tone(f,t0,d,type,v,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.3,t0+.012);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+.05)}
+  let nb=null;
+  function noise(t0,d,v,fc,fc2){if(!nb){nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+    const n=ac.createBufferSource();n.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(fc,t0);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,t0+d);
+    const g=ac.createGain();g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);n.connect(f);f.connect(g);g.connect(master);n.start(t0);n.stop(t0+d+.05)}
+  const S={
+    init(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination)}ac.resume();on=true}catch(e){on=false}return on},
+    get on(){return on},
+    off(){on=false;S.stopRing()},
+    whoosh(){if(!on)return;noise(now(),.45,.35,250,3500)},
+    roll(d){if(!on)return;const t=now(),k=Math.round(d*30);for(let i=0;i<k;i++)noise(t+i/30,.07,.06+.3*i/k,1600);tone(70,t+d-.05,.25,'sine',.35)},
+    reveal(r){if(!on)return;const t=now();
+      if(r>=17){tone(55,t,1.6,'sawtooth',.22);tone(82,t,1.6,'square',.1);[392,370,349].forEach((f,i)=>tone(f,t+.2+i*.32,.3,'triangle',.3));tone(330,t+1.16,1,'triangle',.3,247)}
+      else if(r>=10){[466,440,415].forEach((f,i)=>tone(f,t+i*.22,i===2?.7:.22,'triangle',.28));tone(98,t,.5,'sine',.3)}
+      else{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.08,.4,'sine',.25));tone(1568,t+.34,.8,'sine',.12);tone(2093,t+.42,.6,'sine',.06)}},
+    ring(){if(!on||ringT)return;let k=0;const r=()=>{if(!on){ringT=null;return}const t=now();for(let i=0;i<18;i++){tone(440,t+i*.055,.05,'sine',.12);tone(480,t+i*.055,.05,'sine',.12)}k++;ringT=k<3?setTimeout(r,2300):null};r()},
+    stopRing(){clearTimeout(ringT);ringT=null},
+    no(){if(!on)return;const t=now();tone(104,t,.8,'sawtooth',.28);tone(110,t,.8,'square',.14)},
+    yes(){if(!on)return;const t=now();[523,659,784].forEach((f,i)=>tone(f,t+i*.12,.45,'triangle',.25));[523,659,784,1047].forEach(f=>tone(f,t+.38,1.2,'triangle',.13))},
+    swap(){if(!on)return;const t=now();noise(t,.6,.3,3000,300);tone(330,t,.5,'triangle',.2,660)},
+    fanfare(){if(!on)return;const t=now();tone(55,t,1.6,'sine',.45);[392,523,659,784].forEach((f,i)=>tone(f,t+i*.13,.35,'square',.08));[523,659,784,1047].forEach(f=>tone(f,t+.55,1.8,'triangle',.13))}
+  };
+  return S;
+})();
 
 /* ---------- routing ---------- */
 let started={};
@@ -220,16 +264,17 @@ addEventListener('hashchange',route);
 let T=null,target=null,Q=[],busy=false,qs=null,tvInit=false;
 function tvBox(n,s,end){
   const v=V[n],isMine=n===s.mine,open=s.opened.includes(n)||(end&&!isMine);
-  if(open)return `<div class="box open" data-n="${n}"><span><em>${n}</em><b class="${tier(v)}">${eur(v)}</b></span></div>`;
+  if(open)return `<div class="box open" data-n="${n}"><span><em>${n}</em><b class="${tier(n)}">${eur(v)}</b></span></div>`;
   return `<div class="box${isMine?' is-mine':''}" data-n="${n}"><span>${n}</span></div>`;
 }
 function renderTV(){
   const s=T,end=s.phase==='end';
-  const gone=new Set(s.opened.map(n=>V[n]));
-  if(end)NUMS.forEach(n=>{if(n!==s.mine)gone.add(V[n])});
-  const row=v=>`<div class="tv-v t-${tier(v)}${gone.has(v)?' gone':''}" data-v="${v}">${eur(v)}</div>`;
-  $('tvLo').innerHTML=SORTED.slice(0,10).map(row).join('');
-  $('tvHi').innerHTML=SORTED.slice(10).map(row).join('');
+  setVals(s);
+  const gone=new Set(s.opened);
+  if(end)NUMS.forEach(n=>{if(n!==s.mine)gone.add(n)});
+  const row=n=>`<div class="tv-v t-${tier(n)}${gone.has(n)?' gone':''}" data-n="${n}">${eur(V[n])}</div>`;
+  $('tvLo').innerHTML=ORDER.slice(0,10).map(row).join('');
+  $('tvHi').innerHTML=ORDER.slice(10).map(row).join('');
   $('tvGrid').innerHTML=NUMS.map(n=>tvBox(n,s,end)).join('');
   $('tvMine').innerHTML=`<span>${s.mine}</span>`;
   $('tvAvg').textContent=eur(ev(s));
@@ -238,7 +283,7 @@ function renderTV(){
 }
 function renderOverlay(){
   const s=T,o=$('ov');
-  if(busy){o.classList.remove('on');return}
+  if(busy){o.classList.remove('on');sfx.stopRing();return}
   let h='';
   if(s.phase==='offer'&&s.offer?.kind==='soldi'){
     h=`<i class="ti ti-phone-call ring" aria-hidden="true"></i><h2>Il banco offre</h2><div class="amt" data-count="${Number(s.offer.amt)}">0 €</div><p>Accetti o rifiuti?</p>`;
@@ -253,14 +298,15 @@ function renderOverlay(){
     const mv=V[s.mine];
     if(s.deal!=null){
       const d=Number(s.deal);
-      h=`<h2>Il concorrente ha venduto per</h2><div class="amt">${eur(d)}</div><p>Nel pacco ${s.mine} c'erano</p><div class="res t-${tier(mv)}">${eur(mv)}</div><p>${d>mv?'Affare fatto: il banco ci ha rimesso!':d<mv?'Peccato: il pacco valeva di più.':'Pari e patta.'}</p>`;
+      h=`<h2>Il concorrente ha venduto per</h2><div class="amt">${eur(d)}</div><p>Nel pacco ${s.mine} c'erano</p><div class="res t-${tier(s.mine)}">${eur(mv)}</div><p>${d>mv?'Affare fatto: il banco ci ha rimesso!':d<mv?'Peccato: il pacco valeva di più.':'Pari e patta.'}</p>`;
     }else{
-      h=`<h2>Il concorrente vince</h2><div class="res t-${tier(mv)}">${eur(mv)}</div><p>Era nel pacco ${s.mine}.</p>`;
+      h=`<h2>Il concorrente vince</h2><div class="res t-${tier(s.mine)}">${eur(mv)}</div><p>Era nel pacco ${s.mine}.</p>`;
     }
   }
   const key=s.phase+'|'+(s.offer?JSON.stringify(s.offer):'')+'|'+s.mine+'|'+s.deal+'|'+s.gid;
   if(o.dataset.key!==key){
     o.dataset.key=key;o.innerHTML=h;
+    if(s.phase==='offer'||s.phase==='final')sfx.ring();else sfx.stopRing();
     const c=o.querySelector('[data-count]');if(c)countUp(c,Number(c.dataset.count));
   }
   o.classList.toggle('on',!!h);
@@ -275,16 +321,15 @@ async function playOpen(n){
   const v=V[n],fx=$('fx');
   $('tvStep').textContent='Si apre il pacco '+n;
   fx.className='fx';
-  fx.innerHTML=`<div class="rays"></div><div class="lab">Pacco numero ${n}</div><div class="bb"><div class="lid"></div><div class="box"><span>${n}</span></div></div><div class="rv t-${tier(v)}">${eur(v)}</div><div class="sub ${tier(v)}">${v>=50000?'Esce un premio alto!':v>=HI?'Via un valore rosso':'Un valore blu in meno'}</div>`;
-  await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');
-  await wait(RM?300:700);fx.classList.add('shake');
-  await wait(RM?100:750);fx.classList.add('pop');
+  fx.innerHTML=`<div class="rays"></div><div class="lab">Pacco numero ${n}</div><div class="bb"><div class="lid"></div><div class="box"><span>${n}</span></div></div><div class="rv t-${tier(n)}">${eur(v)}</div><div class="sub ${tier(n)}">${RANK[n]>=17?'Esce un premio alto!':RANK[n]>=10?'Via un valore rosso':'Un valore blu in meno'}</div>`;
+  await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');sfx.whoosh();
+  await wait(RM?300:700);fx.classList.add('shake');sfx.roll(.75);
+  await wait(RM?100:750);fx.classList.add('pop');sfx.reveal(RANK[n]);
   await wait(RM?1200:2300);
   T.opened.push(n);T.toOpen=Math.max(0,(T.toOpen||0)-1);
-  const r=document.querySelector(`.tv-v[data-v="${v}"]`);
   fx.classList.remove('on');
   renderTV();
-  const r2=document.querySelector(`.tv-v[data-v="${v}"]`);
+  const r2=document.querySelector(`.tv-v[data-n="${n}"]`);
   if(r2){r2.classList.remove('gone');r2.classList.add('hit');await wait(RM?100:900);r2.classList.remove('hit');r2.classList.add('gone')}
   await wait(250);
 }
@@ -293,15 +338,16 @@ async function playStamp(o){
   if(o.kind==='cambiofinale'){fx.innerHTML=`<div class="stamp ok">CAMBIO</div>`}
   else fx.innerHTML=`<div class="stamp ${ok?'ok':'no'}">${ok?(o.kind==='cambio'?'CAMBIO':'ACCETTA'):'NO'}</div>`;
   fx.className='fx';await wait(30);fx.classList.add('on');await wait(40);fx.classList.add('in');
+  if(ok||o.kind==='cambiofinale'){o.kind==='soldi'?sfx.yes():sfx.swap()}else sfx.no();
   await wait(RM?900:1500);fx.classList.remove('on');await wait(400);
 }
 async function playReveal(s){
   const n=s.mine,v=V[n],fx=$('fx');
   fx.className='fx';
-  fx.innerHTML=`<div class="rays"></div><div class="lab">Il pacco del concorrente</div><div class="bb"><div class="lid"></div><div class="box"><span>${n}</span></div></div><div class="rv t-${tier(v)}">${eur(v)}</div>`;
-  await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');
-  await wait(RM?300:1200);fx.classList.add('shake');
-  await wait(RM?100:900);fx.classList.add('pop');
+  fx.innerHTML=`<div class="rays"></div><div class="lab">Il pacco del concorrente</div><div class="bb"><div class="lid"></div><div class="box"><span>${n}</span></div></div><div class="rv t-${tier(n)}">${eur(v)}</div>`;
+  await wait(30);fx.classList.add('on');await wait(60);fx.classList.add('in');sfx.whoosh();
+  await wait(RM?300:1200);fx.classList.add('shake');sfx.roll(.95);
+  await wait(RM?100:900);fx.classList.add('pop');sfx.fanfare();
   await wait(RM?1500:3000);fx.classList.remove('on');await wait(400);
 }
 async function run(){
@@ -335,6 +381,9 @@ function onTVData(d){
 }
 async function startTV(){
   T={...fresh(11),gid:0,idle:true};renderTV();
+  $('sndBtn').onclick=()=>{const b=$('sndBtn');
+    if(sfx.on){sfx.off();b.classList.add('off');b.innerHTML='<i class="ti ti-volume" aria-hidden="true"></i> Attiva i suoni'}
+    else if(sfx.init()){b.classList.remove('off');b.innerHTML='<i class="ti ti-volume" aria-hidden="true"></i> Suoni attivi';sfx.yes()}};
   $('fsBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fsBtn').textContent='Usa lo schermo intero del browser (F11)'}};
   await dbReady;
   if(!ref){$('tvStep').textContent='Entra con il tuo account Claude per collegare il telecomando';return}
@@ -390,11 +439,12 @@ function act(a){
   }
 }
 function renderRemote(){
+  setVals(S);
   const s=S,end=s.phase==='end',mv=V[s.mine];
   $('rGrid').innerHTML=NUMS.map(n=>{
     const v=V[n],isMine=n===s.mine,open=s.opened.includes(n);
     const pk=s.phase==='swap'&&!isMine&&!open;
-    return `<div class="cell${open?' was':''}"><button class="box${isMine?' is-mine':''}${open?' open':''}${pk?' pk':''}" data-n="${n}" aria-label="Pacco ${n}, ${eur(v)}${isMine?', del concorrente':open?', aperto':''}"><span>${n}</span></button><div class="cap t-${tier(v)}">${eur(v)}</div></div>`;
+    return `<div class="cell${open?' was':''}"><button class="box${isMine?' is-mine':''}${open?' open':''}${pk?' pk':''}" data-n="${n}" aria-label="Pacco ${n}, ${eur(v)}${isMine?', del concorrente':open?', aperto':''}"><span>${n}</span></button><div class="cap t-${tier(n)}">${eur(v)}</div></div>`;
   }).join('');
   const P=$('rPanel');let h;
   if(s.phase==='open')h=`<h2>Apri ${s.toOpen} ${s.toOpen===1?'pacco':'pacchi'}</h2><p>Giro ${s.round+1}. Il concorrente ha il ${s.mine} (${eur(mv)}). Media in gioco ${eur(ev(s))}.</p>`;
@@ -407,13 +457,61 @@ function renderRemote(){
   $('rLog').innerHTML=s.offers.length?'<h2 style="font-size:18px;margin-bottom:6px">Offerte del banco</h2>'+s.offers.map((o,i)=>`<div class="lr"><span>${i+1}ª</span><span>${offerText(o)}</span></div>`).join(''):'<p style="margin:0">Le offerte del banco compariranno qui.</p>';
   $('rMine').value=String(s.mine);
 }
-function newGame(){S=fresh(Number($('rMine').value)||11);S.seq=1;renderRemote();save()}
+function newGame(){S=fresh(Number($('rMine').value)||11,S.vals);S.seq=1;renderRemote();save()}
+const fmtK=v=>v>=1000&&v%1000===0?(v/1000)+'k':String(v);
+const valsText=o=>NUMS.map(n=>n+' '+fmtK(Math.round(Number(o[n])))).join('\n');
+function parseNum(t){
+  const m=String(t).toLowerCase().replace(/€|euro?/g,'').trim().match(/^(\d+(?:[.,]\d+)*)\s*(k|mila)?$/);
+  if(!m)return null;
+  const n=m[2]?parseFloat(m[1].replace(/\./g,'').replace(',','.'))*1000:Number(m[1].replace(/[.,]/g,''));
+  return Number.isFinite(n)&&n<1e9?Math.round(n):null;
+}
+function parseVals(txt){
+  txt=txt.replace(/[ \t]*(k|mila)\b/gi,'$1').replace(/[ \t]*(€|euro?)/gi,'');
+  const lines=txt.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return{err:'Scrivi i valori dei 20 pacchi.'};
+  const pr=/^(\d{1,2})\s*(?:[:=\-–)]\s*|\s+)(\S+)$/;
+  const out={};
+  if(lines.length>1&&lines.every(l=>pr.test(l))){
+    for(const l of lines){const[,a,b]=l.match(pr),n=Number(a),v=parseNum(b);
+      if(!NUMS.includes(n))return{err:'Il pacco '+n+' non esiste: vanno da 1 a 20.'};
+      if(n in out)return{err:'Il pacco '+n+' è scritto due volte.'};
+      if(v==null)return{err:'Non capisco il valore del pacco '+n+': '+b};
+      out[n]=v}
+    const miss=NUMS.filter(n=>!(n in out));
+    if(miss.length)return{err:'Manca'+(miss.length>1?'no i pacchi ':' il pacco ')+miss.join(', ')+'.'};
+    return{vals:out};
+  }
+  const toks=txt.split(/[\s;]+/).filter(Boolean);
+  if(toks.length!==20)return{err:'Servono 20 valori: ne ho trovati '+toks.length+'. Oppure scrivi una riga per pacco, tipo 1 500.'};
+  for(let i=0;i<20;i++){const v=parseNum(toks[i]);if(v==null)return{err:'Non capisco il valore numero '+(i+1)+': '+toks[i]};out[i+1]=v}
+  return{vals:out};
+}
+let armApply=false;
+function initVals(){
+  const ta=$('rText'),err=$('rErr'),say=(t,ok)=>{err.textContent=t;err.classList.toggle('ok',!!ok)};
+  const fill=()=>{if(document.activeElement!==ta){setVals(S);ta.value=valsText(V)}};
+  fill();
+  $('rVals').addEventListener('toggle',fill);
+  ta.addEventListener('input',()=>{err.textContent='';armApply=false;$('rApply').textContent='Usa questi valori'});
+  $('rApply').onclick=()=>{
+    const r=parseVals(ta.value);
+    if(r.err){say(r.err);return}
+    if(S.opened.length&&S.phase!=='end'&&!armApply){armApply=true;$('rApply').textContent='Conferma: ricomincia la partita';err.textContent='La partita in corso ricomincia da capo.';return}
+    armApply=false;$('rApply').textContent='Usa questi valori';
+    S=fresh(Number($('rMine').value)||S.mine||11,r.vals);S.seq=1;renderRemote();save();
+    ta.value=valsText(r.vals);say('Fatto: nuova partita con i tuoi valori.',1);
+  };
+  $('rShuffle').onclick=()=>{const r=parseVals(ta.value);const vs=NUMS.map(n=>(r.vals||V)[n]);for(let i=vs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vs[i],vs[j]]=[vs[j],vs[i]]}const o={};NUMS.forEach((n,i)=>o[n]=vs[i]);ta.value=valsText(o);say('Mescolati: premi Usa questi valori per giocare.',1)};
+  $('rDefault').onclick=()=>{ta.value=valsText(DEFAULT_V);say('Lista standard pronta: premi Usa questi valori.',1)};
+}
 async function startRemote(){
   $('rMine').innerHTML=NUMS.map(n=>`<option value="${n}">${n}</option>`).join('');
   renderRemote();
   $('rGrid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)tap(+b.dataset.n)});
   $('rPanel').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='new')newGame();else if(a)act(a)});
   $('rNew').onclick=newGame;
+  initVals();
   await dbReady;
   if(!ref){loaded=true;status('Non collegato alla TV: entra con il tuo account Claude','plug-off');return}
   const tm=setTimeout(()=>{if(!loaded)status('Collegamento lento…','loader-2')},10000);
@@ -424,7 +522,7 @@ async function startRemote(){
       loaded=true;clearTimeout(tm);
       S=valid(d)?clone(d):fresh(11);
       status(valid(d)?'Collegato: partita in corso':'Collegato: tocca un pacco per iniziare','device-tv');
-      renderRemote();return;
+      renderRemote();$('rText').value=valsText(V);return;
     }
     if(snap.metadata.hasPendingWrites||writing)return;
     if(valid(d)&&(d.gid!==S.gid||d.seq>S.seq)){S=clone(d);renderRemote()}
