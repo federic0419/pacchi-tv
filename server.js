@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const qrcode = require('qrcode-generator');
 
 const PORT = process.env.PORT || 3000;
 // Dopo quanti minuti senza collegamento un posto (TV o telecomando) si libera da solo.
@@ -51,6 +52,23 @@ function kick(role) {
     clients.delete(x);
   }
 }
+// Abbinamento con QR code: la TV chiede un codice monouso, il telefono lo usa per diventare il telecomando.
+const PAIR_TTL = 10 * 60000;
+let pairing = null; // { code, exp }
+function newCode() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c = '';
+  for (let i = 0; i < 6; i++) c += A[crypto.randomInt(A.length)];
+  return c;
+}
+function pairMsg() {
+  return 'event: pair\ndata: ' + JSON.stringify({ paired: !!slots.remote }) + '\n\n';
+}
+function broadcastPair() {
+  const m = pairMsg();
+  for (const x of clients) if (x.role === 'tv') { try { x.res.write(m); } catch (e) {} }
+}
+
 function broadcast() {
   const msg = 'data: ' + JSON.stringify(state) + '\n\n';
   for (const x of clients) { try { x.res.write(msg); } catch (e) {} }
@@ -74,6 +92,17 @@ const server = http.createServer((req, res) => {
       if (!b || !ROLES.includes(b.role)) return send(res, 400);
       const role = b.role, s = slots[role];
       if (holds(role, b.token)) { s.lastSeen = now(); return send(res, 200, { token: b.token }); }
+      if (role === 'remote') {
+        // Il telecomando entra solo con il codice del QR mostrato sulla TV.
+        const code = String(b.pair || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!pairing || !code || code !== pairing.code || now() > pairing.exp) return send(res, 409, { needPair: true });
+        pairing = null;
+        const token = crypto.randomBytes(18).toString('hex');
+        kick('remote');
+        slots.remote = { token, lastSeen: now() };
+        broadcastPair();
+        return send(res, 200, { token });
+      }
       if (s && (connected(role) > 0 || now() - s.lastSeen < IDLE)) return send(res, 409, { busy: true });
       const token = crypto.randomBytes(18).toString('hex');
       kick(role);
@@ -89,6 +118,7 @@ const server = http.createServer((req, res) => {
       if (!holds('tv', b.token) && !holds('remote', b.token)) return send(res, 403);
       slots[b.role] = null;
       kick(b.role);
+      if (b.role === 'remote') broadcastPair();
       send(res, 204);
     });
   }
@@ -100,6 +130,7 @@ const server = http.createServer((req, res) => {
     res.write('retry: 2000\n\n');
     res.write('data: ' + JSON.stringify(state) + '\n\n');
     res.write(soundsMsg());
+    if (role === 'tv') res.write(pairMsg());
     const c = { res, role, token };
     clients.add(c);
     slots[role].lastSeen = now();
@@ -138,6 +169,22 @@ const server = http.createServer((req, res) => {
         return send(res, 204);
       }
       send(res, 400);
+    });
+  }
+
+  // La TV chiede un nuovo codice da mostrare nel QR.
+  if (req.method === 'POST' && p === '/pair') {
+    return readBody(req, b => {
+      if (!b || !holds('tv', b.token)) return send(res, 403);
+      if (slots.remote) return send(res, 409, { paired: true });
+      pairing = { code: newCode(), exp: now() + PAIR_TTL };
+      const proto = String(req.headers['x-forwarded-proto'] || 'http').split(',')[0];
+      const base = proto + '://' + req.headers.host + '/';
+      const link = base + '?p=' + pairing.code + '#telecomando';
+      const q = qrcode(0, 'M');
+      q.addData(link);
+      q.make();
+      send(res, 200, { code: pairing.code, base, svg: q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }), ttl: PAIR_TTL });
     });
   }
 

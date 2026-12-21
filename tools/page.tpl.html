@@ -50,7 +50,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <a href="#telecomando"><i class="ti ti-device-mobile" aria-hidden="true"></i><h2>Telecomando</h2><span>Sul telefono: apri i pacchi e rispondi al banco</span></a>
 </div>
 <div class="how">Come fare
-<ol><li>Sulla TV o sul computer collegato alla TV apri questo indirizzo e scegli Schermo TV.</li><li>Sul telefono apri lo stesso indirizzo e scegli Telecomando.</li><li>Si collegano una sola TV e un solo telefono: chi apre il link dopo di te resta bloccato.</li></ol></div>
+<ol><li>Sulla TV o sul computer collegato alla TV apri questo indirizzo e scegli Schermo TV.</li><li>Sulla TV compare un QR code: inquadralo con la fotocamera del telefono e il telefono diventa il telecomando.</li><li>Il codice vale una volta sola: chi apre il link senza essere davanti alla TV non può comandare la partita.</li></ol></div>
 <p style="margin-top:28px;font-size:13px">Suoni composti con i campioni FluidR3 GM di Frank Wen, licenza <a href="https://creativecommons.org/licenses/by/3.0/" style="color:var(--soft)">CC BY 3.0</a>.</p>
 </div>
 </section>
@@ -146,6 +146,15 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 .tvctl button:hover{opacity:1}
 #sndBtn.off{background:var(--hl);color:#1b1600;opacity:1;animation:pulse 1s infinite alternate}
 @keyframes pulse{to{transform:scale(1.06)}}
+.qr{position:absolute;inset:0;z-index:35;background:rgba(3,6,35,.82);display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .4s}
+.qr[hidden]{display:flex;opacity:0;pointer-events:none}
+.qrc{text-align:center;padding:4vh 6vh;border-radius:3vh;border:.6vh solid transparent;background:linear-gradient(180deg,#123a8f,#0a2468) padding-box,linear-gradient(180deg,#ffe9a6,#c48d2c 50%,#ffe08c) border-box;box-shadow:0 0 8vh rgba(80,160,255,.35)}
+.qrc h2{font-size:5.4vh;text-transform:uppercase;margin-bottom:2.5vh}
+.qrimg{width:44vh;height:44vh;margin:0 auto;background:#fff;border-radius:2vh;padding:1.5vh}
+.qrimg svg{width:100%;height:100%;display:block}
+.qrc p{font-size:2.8vh;font-weight:700;margin:2.4vh 0 0}
+.qrc .qrsub{font-size:2.1vh;color:var(--soft);font-weight:600;margin-top:1.2vh}
+.qrc .qrcode{color:var(--hl);letter-spacing:.3em;font-size:2.8vh}
 .lock{position:absolute;inset:0;z-index:40;background:rgba(3,6,35,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
 .lock[hidden]{display:none}
 .lock h2{font-size:clamp(26px,4vw,48px)}
@@ -213,6 +222,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <div class="tvctl"><button id="sndBtn" class="off"><i class="ti ti-volume" aria-hidden="true"></i> Attiva i suoni</button><button id="fsBtn"><i class="ti ti-maximize" aria-hidden="true"></i> Schermo intero</button><button id="tvKick"><i class="ti ti-plug-x" aria-hidden="true"></i> Scollega telecomando</button></div>
 <div class="fx" id="fx" aria-live="polite"></div>
 <div class="ov" id="ov" aria-live="polite"></div>
+<div class="qr" id="tvQR" hidden><div class="qrc"><h2>Collega il telecomando</h2><div class="qrimg" id="qrImg"></div><p>Inquadra il codice con la fotocamera del telefono</p><p class="qrsub">oppure apri <b id="qrUrl"></b>, scegli Telecomando e scrivi <b class="qrcode" id="qrCode"></b></p></div></div>
 <div class="lock" id="tvLock" hidden><i class="ti ti-lock" aria-hidden="true"></i><h2>Schermo TV già in uso</h2><p>La grafica è già aperta su un altro schermo. Per spostarla qui, premi “Scollega la TV” sul telecomando, poi Riprova.</p><button class="yes" id="tvRetry">Riprova</button></div>
 </section>
 
@@ -269,10 +279,16 @@ input.cap.bad{border-color:#ff6a70;background:#5a1016}
 #rLock{text-align:center;padding:40px 20px;display:grid;gap:14px;justify-items:center}
 #rLock i{font-size:56px;color:var(--hl)}
 #rLock p{color:var(--soft);margin:0;max-width:40ch}
+.pairf{display:grid;gap:8px;justify-items:center;margin-top:10px}
+.pairf label{font-size:14px;color:var(--soft)}
+.pairf input{height:48px;width:10em;border-radius:12px;border:2px solid var(--line);background:var(--bg2);text-align:center;font-size:22px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.pairf input:focus{border-color:var(--hl);outline:none}
+.pairf .err{color:#ff8a8f;font-size:14px;min-height:20px}
 </style>
 <section id="remote" class="view">
 <div class="rhead"><h1>Telecomando</h1><div id="rStatus"><i class="ti ti-loader-2" aria-hidden="true"></i> Collegamento…</div></div>
-<div id="rLock" hidden><i class="ti ti-lock" aria-hidden="true"></i><h2>Telecomando già in uso</h2><p>La partita è comandata da un altro telefono. Per usare questo, premi “Scollega telecomando” sulla TV, poi Riprova.</p><button class="yes" id="rRetry">Riprova</button></div>
+<div id="rLock" hidden><i class="ti ti-qrcode" aria-hidden="true"></i><h2>Inquadra il QR code sulla TV</h2><p>Apri la fotocamera del telefono e inquadra il codice che compare sulla TV: questo telefono diventa il telecomando. Se la TV non mostra il codice, c'è già un telecomando collegato: premi “Scollega telecomando” sulla TV.</p>
+<form id="rPairForm" class="pairf" novalidate><label for="rPairIn">Oppure scrivi il codice della TV</label><div class="acts"><input id="rPairIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ES. K7MQ2P"><button class="yes" type="submit">Collega</button></div><div class="err" id="rPairErr" aria-live="polite"></div></form></div>
 <div class="rmain" id="rMainWrap">
 <div class="rpanel" id="rPanel" aria-live="polite" aria-atomic="true"></div>
 <div class="rpanel rhelp" id="rHelp" hidden><p style="margin:0">Scrivi il valore sotto ogni pacco (Invio passa al pacco dopo). I valori si bloccano quando apri il primo pacco.</p><div class="err" id="rValErr" aria-live="polite"></div><div class="acts"><button class="no" id="rShuffle">Mescola</button><button class="no" id="rDefault">Lista standard</button></div></div>
@@ -317,9 +333,12 @@ const offerText=o=>o.kind==='cambio'?(o.status==='accettata'?'Cambio accettato, 
 /* ---------- collegamento esclusivo ---------- */
 const TK={};
 const jpost=(u,b,h)=>fetch(u,{method:'POST',headers:{'content-type':'application/json',...(h||{})},body:JSON.stringify(b)});
+let pairCode=new URLSearchParams(location.search).get('p');
 async function claim(role){
   let t=null;try{t=localStorage.getItem('pacchi-'+role)}catch(e){}
-  const r=await jpost('/claim',{role,token:t});
+  const pc=role==='remote'?pairCode:null;
+  const r=await jpost('/claim',{role,token:t,pair:pc});
+  if(pc){pairCode=null;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
   if(r.status===409)return null;
   if(!r.ok)throw new Error('claim');
   const j=await r.json();TK[role]=j.token;try{localStorage.setItem('pacchi-'+role,j.token)}catch(e){}
@@ -573,14 +592,30 @@ let unsubTV=null,armKickTV=false;
 const SND_KEYS=['roll','lo','hi','top','ring','no','yes','swap','final','bg'];
 function loadPresetSounds(){SND_KEYS.forEach(k=>fetch('sounds/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(ab)sfx.load(k,ab)}).catch(()=>{}))}
 function onTVSounds(d){sfx.music(!!(d&&d.music))}
+let qrT=null,qrOn=false;
+async function showQR(){
+  qrOn=true;clearTimeout(qrT);
+  try{
+    const r=await jpost('/pair',{token:TK.tv});
+    if(r.status===409){hideQR();return}
+    if(!r.ok)throw 0;
+    const j=await r.json();
+    if(!qrOn)return;
+    $('qrImg').innerHTML=j.svg;$('qrUrl').textContent=String(j.base).replace(/^https?:\/\//,'').replace(/\/$/,'');$('qrCode').textContent=j.code;
+    $('tvQR').hidden=false;
+    qrT=setTimeout(()=>{if(qrOn)showQR()},Math.max(60000,(j.ttl||600000)-60000));
+  }catch(e){qrT=setTimeout(()=>{if(qrOn)showQR()},5000)}
+}
+function hideQR(){qrOn=false;clearTimeout(qrT);$('tvQR').hidden=true}
+function onPair(d){if(d&&d.paired)hideQR();else showQR()}
 function onTVCmd(c){if(c&&c.type==='test'){if(!sfx.on){const b=$('sndBtn');b.classList.remove('off');void b.offsetWidth;b.classList.add('off')}else sfx.test(String(c.key))}}
 async function connectTV(){
   $('tvLock').hidden=true;
   let t;
   try{t=await claim('tv')}catch(e){$('tvStep').textContent='Server non raggiungibile, riprovo…';setTimeout(connectTV,4000);return}
-  if(t===null){$('tvLock').hidden=false;return}
+  if(t===null){$('tvLock').hidden=false;hideQR();return}
   tvInit=false;
-  unsubTV=subscribe('tv',onTVData,()=>{$('tvLock').hidden=false},{sounds:onTVSounds,cmd:onTVCmd});
+  unsubTV=subscribe('tv',onTVData,()=>{$('tvLock').hidden=false;hideQR()},{sounds:onTVSounds,cmd:onTVCmd,pair:onPair});
 }
 function startTV(){
   fit();addEventListener('resize',fit);
@@ -602,7 +637,7 @@ function startTV(){
 /* ---------- telecomando ---------- */
 let S=fresh(11),loaded=false,writing=false,dirty=false;
 function status(t,ic){$('rStatus').innerHTML=`<i class="ti ti-${ic}" aria-hidden="true"></i> `;$('rStatus').append(t)}
-function lostRemote(){loaded=false;$('rLock').hidden=false;$('rMainWrap').hidden=true;status('Non collegato','lock')}
+function lostRemote(){loaded=false;$('rLock').hidden=false;$('rMainWrap').hidden=true;status('Non collegato','plug-off')}
 async function save(){
   if(writing){dirty=true;return}
   writing=true;status('Invio alla TV…','loader-2');
@@ -744,7 +779,10 @@ function startRemote(){
     armKickR=false;
     try{const r=await jpost('/release',{role:'tv',token:TK.remote});b.textContent=r.ok?'TV scollegata':'Non riuscito'}catch(e){b.textContent='Non riuscito'}
     setTimeout(()=>{b.innerHTML='<i class="ti ti-plug-x" aria-hidden="true"></i> Scollega la TV'},3000)};
-  $('rRetry').onclick=connectRemote;
+  $('rPairForm').onsubmit=e=>{e.preventDefault();const v=$('rPairIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(v.length<6){$('rPairErr').textContent='Il codice ha 6 caratteri: lo trovi sotto il QR sulla TV.';return}
+    $('rPairErr').textContent='';pairCode=v;connectRemote().then(()=>{if(!$('rLock').hidden)$('rPairErr').textContent='Codice non valido o scaduto: controlla quello sulla TV.'})};
+  $('rPairIn').oninput=()=>{$('rPairErr').textContent=''};
   buildSnd();
   connectRemote();
 }
